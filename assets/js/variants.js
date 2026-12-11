@@ -122,41 +122,82 @@
 	const heroSection = document.querySelector('.section_hero');
 	heroSection.insertAdjacentHTML('beforebegin', header + [1, 2, 3, 4].map(section).join(''));
 	const $vh = document.querySelector('[data-vh]');
-	$vh.insertAdjacentHTML('afterbegin', `<div class="dr-wrap" data-drawers>${drawerHtml}</div>`);
 	document.body.insertAdjacentHTML('beforeend', '<div class="dr-shade" data-drawer-shade></div>');
-	{
-		const wrap = $vh.querySelector('[data-drawers]');
-		const shade = document.querySelector('[data-drawer-shade]');
+	const shade = document.querySelector('[data-drawer-shade]');
+	const desktop = () => window.innerWidth > 990;
+	const drawerHide = [];
+	// шторка: host — шапка, в которую она встраивается; triggers — пункты с data-drawer;
+	// others — элементы шапки, наведение на которые закрывает шторку; openCls — класс открытого пункта
+	const mountDrawer = (host, others, openCls, hostCls = []) => {
+		host.insertAdjacentHTML('afterbegin', `<div class="dr-wrap" data-drawers>${drawerHtml}</div>`);
+		const wrap = host.querySelector('[data-drawers]');
+		const triggers = host.querySelectorAll('[data-drawer]');
 		let open = null, tClose = 0;
-		const desktop = () => window.innerWidth > 990;
 		const show = (key) => {
 			clearTimeout(tClose);
 			if (!desktop() || open === key) return;
+			drawerHide.forEach((h) => h !== hide && h());
 			open = key;
-			$vh.classList.add('is-drawer');
-			$vh.querySelectorAll('[data-drawer]').forEach((a) => a.classList.toggle('is-open', a.dataset.drawer === key));
+			host.classList.add('is-drawer', ...hostCls);
+			triggers.forEach((a) => a.classList.toggle(openCls, a.dataset.drawer === key));
 			wrap.querySelectorAll('[data-drawer-panel]').forEach((p) => p.classList.toggle('is-open', p.dataset.drawerPanel === key));
 			shade.classList.add('is-open');
 		};
 		const hide = () => {
+			if (!open) return;
 			open = null;
-			$vh.classList.remove('is-drawer');
-			$vh.querySelectorAll('[data-drawer].is-open, [data-drawer-panel].is-open').forEach((el) => el.classList.remove('is-open'));
+			host.classList.remove('is-drawer', ...hostCls);
+			triggers.forEach((a) => a.classList.remove(openCls));
+			wrap.querySelectorAll('[data-drawer-panel].is-open').forEach((el) => el.classList.remove('is-open'));
 			shade.classList.remove('is-open');
 		};
+		drawerHide.push(hide);
 		const later = () => { clearTimeout(tClose); tClose = setTimeout(hide, 200); };
-		$vh.querySelectorAll('[data-drawer]').forEach((a) => {
+		triggers.forEach((a) => {
 			a.addEventListener('mouseenter', () => show(a.dataset.drawer));
 			a.addEventListener('click', (e) => { e.preventDefault(); open === a.dataset.drawer ? hide() : show(a.dataset.drawer); });
 		});
 		// другие пункты меню закрывают шторку, сама шторка и шапка держат её открытой
-		$vh.querySelectorAll('.vh__menu > :not([data-drawer]), .vh__dd--block, .vh__ctrl, .vh__logo').forEach((el) => el.addEventListener('mouseenter', later));
-		$vh.addEventListener('mouseleave', later);
-		$vh.addEventListener('mouseenter', () => clearTimeout(tClose));
+		host.querySelectorAll(others).forEach((el) => el.addEventListener('mouseenter', later));
+		host.addEventListener('mouseleave', later);
+		host.addEventListener('mouseenter', () => clearTimeout(tClose));
 		shade.addEventListener('click', hide);
 		window.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 		window.addEventListener('scroll', () => { if (open && window.scrollY > 40) hide(); }, { passive: true });
 		window.addEventListener('resize', () => { if (!desktop()) hide(); });
+	};
+	mountDrawer($vh, '.vh__menu > :not([data-drawer]), .vh__dd--block, .vh__ctrl, .vh__logo', 'is-open');
+
+	// «Сейчас на сайте»: шапка сайта с круглыми кнопками, но шторка — наша; рядом с бургером — красная кнопка Deep Dive
+	{
+		const $sh = document.querySelector('.header');
+		if ($sh) {
+			$sh.querySelectorAll('[data-dropdown-menu-key]').forEach((a) => {
+				// клон без обработчиков мега-меню сайта
+				const c = a.cloneNode(true);
+				c.dataset.drawer = a.dataset.dropdownMenuKey === '0' ? 'industries' : 'services';
+				c.removeAttribute('data-dropdown-menu-key');
+				c.removeAttribute('href');
+				a.replaceWith(c);
+			});
+			const $ctrl = $sh.querySelector('.header__controls');
+			$ctrl?.insertAdjacentHTML('beforebegin', '<a class="header__dd" aria-label="Deep Dive"><span>Deep Dive</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>');
+			// выравниваем меню по шторке: левый край кнопки «Индустрии» — по колонке списка шторки (x = 390 на 1440)
+			const $nav = $sh.querySelector('.header__navigation');
+			const alignMenu = () => {
+				if (!$nav) return;
+				$nav.style.transform = '';
+				const first = $sh.querySelector('.header__menu li a');
+				const col = $sh.querySelector('.dr__col');
+				if (!desktop() || !first || !col) return;
+				const dx = col.getBoundingClientRect().left - first.getBoundingClientRect().left;
+				$nav.style.transform = `translateX(${dx}px)`;
+			};
+			mountDrawer($sh, '.header__menu a:not([data-drawer]), .header__language, .header__controls, .header__dd, .header__logo', '-dropdown', ['-dropdown']); // -dropdown у шапки — серые кнопки, как у сайта при открытом меню
+			alignMenu();
+			window.addEventListener('resize', alignMenu);
+			document.fonts?.ready.then(alignMenu);
+		}
 	}
 
 	/* ---------- листание ленты: стрелки двигают её на одну карточку, плавно справа налево ---------- */
