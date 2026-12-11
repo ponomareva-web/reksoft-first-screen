@@ -182,12 +182,12 @@
 			});
 			const $ctrl = $sh.querySelector('.header__controls');
 			$ctrl?.insertAdjacentHTML('beforebegin', '<a class="header__dd" aria-label="Deep Dive"><span>Deep Dive</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>');
-			// выравниваем меню по шторке: левый край кнопки «Индустрии» — по колонке списка шторки (x = 390 на 1440)
+			// выравниваем меню по шторке: слово «Индустрии» — по колонке списка шторки (x = 390 на 1440)
 			const $nav = $sh.querySelector('.header__navigation');
 			const alignMenu = () => {
 				if (!$nav) return;
 				$nav.style.transform = '';
-				const first = $sh.querySelector('.header__menu li a');
+				const first = $sh.querySelector('.header__menu li a span'); // по тексту пункта, не по краю кнопки
 				const col = $sh.querySelector('.dr__col');
 				if (!desktop() || !first || !col) return;
 				const dx = col.getBoundingClientRect().left - first.getBoundingClientRect().left;
