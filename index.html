@@ -273,6 +273,11 @@ body.is-burger{overflow:hidden}
 .fs .cd__t,.fs .cw__q,.fs .cf__t,.rd__it,.fs__h1,.fs__lead{overflow-wrap:anywhere}
 /* крупные заголовки в узких карточках: длинное слово переносится по слогам, а не рвётся */
 .fs .cw__q,.fs .cf__t{overflow-wrap:break-word;padding-right:.2rem;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:13 6 5}
+/* ENG и «Последние новости» — по левому краю четвёртой карточки на любой ширине */
+@media (min-width:991px){
+  .rh .rh__eng,.rd__news{left:calc(var(--side) + 3 * ((100% - 2 * var(--side) - 2.4rem) / 4 + .8rem))}
+  .rd__cols{width:calc(100% - var(--side) - 35.3rem - 4.2rem - (100% - var(--side) - 3 * ((100% - 2 * var(--side) - 2.4rem) / 4 + .8rem)))}
+}
 </style>
 </head>
 <body>
