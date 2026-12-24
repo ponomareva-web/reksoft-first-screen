@@ -1581,12 +1581,14 @@ body.is-burger{overflow:hidden}
     v.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) go(e.clientX < sx ? 1 : -1); sx = null; });
   });
   // по высоте: блок карточек целиком в первом экране
+  // отступ снизу = расстояние от верха экрана до текста меню
+  const topGap = () => { const b = $('.rh__nav button') || $('.rh__logo'); const r = document.createRange(); r.selectNodeContents(b.firstChild || b); const t = r.getBoundingClientRect().top; return Math.max(8, t || b.getBoundingClientRect().top); };
   const fit = () => {
     if (!DES()) { fs.style.setProperty('--k', 1); return; }
     fs.style.setProperty('--k', 1);
     const box = fs.classList.contains('is-five') ? $('.fs__five') : $('.fs__view');
     const R = box.getBoundingClientRect(), top = R.top + scrollY, h = Math.max(...$$('.cd, .cw, .cf', box).map(c => c.getBoundingClientRect().bottom)) - R.top;
-    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - Math.max(8, document.querySelector('.rh__box').getBoundingClientRect().top) - top;
+    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - topGap() - top;
     const k = Math.max(.55, Math.min(1, (free - (h - img)) / img));
     fs.style.setProperty('--k', k.toFixed(3));
     render();
