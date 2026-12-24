@@ -1679,12 +1679,10 @@ body.is-burger{overflow:hidden}
   /* ---------- интерфейс: две кнопки справа ---------- */
   const css = document.createElement('style');
   css.textContent = `
-  .rk-ed{position:fixed;z-index:5000;right:16px;bottom:16px;display:flex;flex-direction:column-reverse;gap:8px}
+  .rk-ed{position:fixed;z-index:5000;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
   .rk-ed button{width:44px;height:44px;border-radius:50%;border:0;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:background .2s,transform .2s}
   .rk-ed button:hover{transform:scale(1.06)}
   .rk-ed button.is-on{background:#cf0522}
-  .rk-ed button[data-reset]{display:none}
-  body.rk-edit .rk-ed button[data-reset]{display:flex}
   .rk-ed svg{width:20px;height:20px}
   .rk-ed b{font:500 16px/1 Stapel,Arial,sans-serif}
   @media (max-width:990px){.rk-ed button[data-cards]{display:none}}
