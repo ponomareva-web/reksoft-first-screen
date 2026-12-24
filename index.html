@@ -1,110 +1,327 @@
 <!DOCTYPE html>
+
 <html class="notranslate" lang="ru" translate="no">
 <head>
 <meta charset="utf-8"/>
-
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Рексофт — главная</title><meta content="Рабочая копия текущей главной страницы корпоративного сайта ИТ-компании: первый экран со слайдером, цифры, индустрии, кейсы, услуги, решения, карьера и подвал. Адаптивная вёрстка для 1440, 768 и 360. База для вариантов редизайна первого экрана." name="claude:search"/>
+<link href="assets/css/app.css" rel="stylesheet"/><link href="assets/css/main.css" rel="stylesheet"/><link href="assets/css/theme.css" rel="stylesheet"/><link href="data:," rel="icon"/><style>/* ===== Новая шапка и первый экран (макет Reksoft — corp, 1612). 1rem = 10px на 1440 / 768 / 360 ===== */
+.header{display:none!important}
+.rh,.rh *,.fs,.fs *,.rd,.rd *,.rb,.rb *{box-sizing:border-box;margin:0;padding:0}
+.rh,.fs,.rd,.rb{font-family:Stapel,Arial,sans-serif;color:#000;-webkit-font-smoothing:antialiased;font-weight:400}
+.rh button,.fs button,.rd button,.rb button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.rh a,.fs a,.rd a,.rb a{color:inherit;text-decoration:none;cursor:pointer}
+.fs img,.rd img{display:block;max-width:none}
+.ic{display:block;flex:none}
 
-<title>Рексофт — варианты первого экрана</title><meta content="Четыре варианта нового первого экрана главной страницы корпоративного сайта ИТ-компании поверх копии текущей главной. Варианты переключаются в боковой панели: стеклянные карточки на фоновой картинке, карточки с картинкой, большая картинка с материалами и с навигатором по публикациям." name="claude:search"/>
+/* ---------- шапка ---------- */
+.rh,.fs,.rd{--side:2rem}
+.rh{position:fixed;z-index:1001;left:0;right:0;top:0;height:8.3rem;background:#fff;display:flex;align-items:center;padding:0 var(--side);transition:box-shadow .3s}
+.rh__logo{display:block;width:18.5rem;height:2.8rem}
+.rh__logo svg{width:100%;height:100%}
+.rh__nav{position:absolute;left:35.3rem;top:2.1rem;display:flex;gap:.2rem}
+.rh__nav button{display:flex;align-items:center;gap:.8rem;height:4rem;padding:0 1.6rem 0 2rem;font-size:1.4rem;line-height:1.2;transition:color .2s}
+.rh__nav button:hover,.rh__nav button.is-open{color:#cf0522}
+.rh__nav .ic{width:1.6rem;height:1.6rem;transition:transform .3s}
+.rh__nav button.is-open .ic{transform:rotate(180deg)}
+.rh__right{margin-left:auto;display:flex;align-items:center;height:6.1rem}
+.rh .rh__eng{height:4rem;padding:0 1.6rem 0 2rem;font-size:1.4rem;margin-right:4.3rem}
+.rh__dd{display:flex;align-items:center;gap:1.6rem;height:6.1rem;padding:0 2rem;background:#cf0522;color:#fff!important;font-size:1.4rem}
+.rh__dd .ic{width:.5rem;height:.9rem}
+.rh__box{display:flex;align-items:center;gap:1.6rem;height:6.1rem;padding:0 1.6rem;background:#000;color:#fff}
+.rh__box button{display:flex;color:#fff}
+.rh__box .ic{width:2.4rem;height:2.4rem}
+.rh__close{display:none!important}
+body.is-burger .rh__close{display:flex!important}
+body.is-burger .rh__menu,body.is-burger .rh__search{display:none!important}
+body.is-burger .rh__box{width:9.6rem;justify-content:center}
 
+/* ---------- первый экран ---------- */
+.fs{position:relative;background:#fff;padding:11.7rem 0 9.6rem}
+.fs__top{position:relative;height:17rem}
+.fs__h1{position:absolute;left:var(--side);top:0;font-size:3.6165rem;line-height:1.04;cursor:pointer;user-select:none}
+.fs__lead{position:absolute;left:var(--side);top:9.9rem;width:42.8rem;font-size:1.4rem;line-height:1.2}
+.fs__tasks{position:absolute;left:50%;margin-left:.4rem;top:.6rem;display:flex}
+.fs__task{position:relative;width:17.6rem;height:12.8rem;padding:.8rem 0 0 1.7rem;font-size:1.4rem;line-height:1.2;border-left:1px solid #d9d9d9;cursor:pointer;transition:color .2s}
+.fs__task:hover{color:#cf0522}
+.fs__task .ic{width:2.4rem;height:2.4rem;margin-bottom:1.6rem}
+.fs__task span{display:block;width:15rem}
+.fs__nav{position:absolute;right:var(--side);top:14.8rem;display:flex;align-items:center}
+.fs__cnt{font-size:1.4rem;line-height:1.2;margin-right:3rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fs__arrows{display:flex;gap:.8rem}
+.fs__arrows button{display:block;width:2.4rem;height:2.4rem;transition:opacity .2s}
+.fs__arrows button:disabled{opacity:.3;cursor:default}
+.fs__arrows .ic{width:2.4rem;height:2.4rem}
 
+.fs__view{position:relative;margin-top:1.4rem;overflow:hidden;container-type:inline-size}
+.fs__track{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.fs__slide{flex:none;width:100%;padding:0 var(--side);display:flex;gap:.8rem;align-items:flex-start;--cwid:calc((100cqw - 2 * var(--side) - 2.4rem) / 4)}
+.fs__slide .cd,.fs__slide .cf{width:var(--cwid)}
+.fs__slide .cw{width:calc(2 * var(--cwid) + .8rem)}
+.fs__slide .cw__txt{width:auto;flex:1}
+.fs__slide .cw__ph{width:var(--cwid);flex:none}
+.fs__set[hidden]{display:none}
 
+/* карточка с картинкой */
+.cd{position:relative;flex:none;width:34.4rem;cursor:pointer}
+.cd__img{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eee}
+.cd__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cd:hover .cd__img img{transform:scale(1.04)}
+.chip{position:absolute;left:0;bottom:0;display:inline-block;padding:1rem 1.6rem;background:#000;color:#fff;font-size:1.4rem;line-height:1.2;white-space:nowrap}
+.chip--red{background:#cf0522}
+.chip--white{background:#fff;color:#000}
+.cd__date{margin-top:2.4rem;font-size:1.4rem;line-height:1.2}
+.cd__t{margin-top:.9rem;width:32rem;max-width:100%;font-size:1.8rem;line-height:1.2;transition:color .2s}
+.cd:hover .cd__t{color:#cf0522}
 
+/* широкая карточка (лента A) */
+.cw{position:relative;flex:none;width:69.6rem;height:46rem;background:#f3f4f5;display:flex;cursor:pointer}
+.cw__txt{position:relative;width:34.7rem;padding:1.6rem;display:flex;flex-direction:column}
+.cw__txt .chip{position:static;align-self:flex-start}
+.cw__q{margin-top:4.4rem;width:30.8rem;font-size:2.8rem;line-height:1.1;transition:color .2s}
+.cw:hover .cw__q{color:#cf0522}
+.cw__who{margin-top:2.4rem;font-size:1.8rem;line-height:1.2}
+.cw__date{margin-top:auto;font-size:1.4rem;line-height:1.2}
+.cw__quo{position:absolute;right:1.6rem;bottom:1.7rem;width:3.2rem;height:3.2rem}
+.cw__ph{position:relative;width:34.5rem;height:100%;overflow:hidden;background:radial-gradient(ellipse 69.4% 69.4% at 45% 42%,#e4e4e4 0,#d6d6da 55%,#d3d3d6 80%,#ccc 100%)}
+.cw__ph img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.cw__ph img.cover{inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cw:hover .cw__ph img.cover{transform:scale(1.04)}
 
+/* карточка с заливкой и кнопкой (лента D) */
+.cf{position:relative;flex:none;width:34.4rem;height:46rem;background:#f3f3f3;padding:1.6rem;display:flex;flex-direction:column;cursor:pointer}
+.cf .chip{position:static;align-self:flex-start}
+.cf__t{margin-top:4.4rem;width:30.4rem;font-size:2.8rem;line-height:1.1}
+.cf__btn{margin-top:2.4rem;align-self:flex-start;font-size:1.4rem;line-height:1.2;color:#cf0522;text-decoration:underline;text-underline-offset:.2em;transition:opacity .2s}
+.cf__btn:hover{opacity:.7}
+.cf__date{margin-top:auto;font-size:1.4rem;line-height:1.2}
+.cf--red{background:#cf0522;color:#fff}
+.cf--red .cf__btn{color:#fff}
 
+/* лента B — пять карточек, шаг — одна карточка */
+.fs__five{margin:1.4rem var(--side) 0;overflow:hidden;container-type:inline-size}
+.fs__five-track{display:flex;gap:.8rem;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.fs__five .cd{width:calc((100cqw - 3.2rem) / 5)}
+.fs__five .cd__t{width:auto;padding-right:1.6rem}
+.fs__five .cd__date{margin-top:2.4rem}
+.fs.is-five .fs__view{display:none}
+.fs:not(.is-five) .fs__five{display:none}
+.fs.is-five .fs__h1::after{content:''}
 
+/* ---------- шторки меню (десктоп) ---------- */
+.rd-shade{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+body.is-drawer .rd-shade{opacity:1;visibility:visible;transition:opacity .35s}
+.rd{position:fixed;z-index:999;left:0;right:0;top:0;background:#fff;padding:8.3rem var(--side) 0;transform:translateY(-100%);transition:transform .45s cubic-bezier(.65,0,.35,1);visibility:hidden}
+.rd.is-open{transform:none;visibility:visible}
+.rd__in{display:flex;padding:1.6rem 0 4.6rem 2rem;min-height:32.5rem}
+.rd__side{width:32.5rem;display:flex;flex-direction:column}
+.rd__h{font-size:3.2rem;line-height:1.1}
+.rd__txt{margin-top:2.4rem;width:22rem;font-size:1.4rem;line-height:1.2}
+.rd__all{margin-top:auto;align-self:flex-start;padding:2rem;background:#f5f4f4;font-size:1.4rem;line-height:1.2;transition:background .2s}
+.rd__all:hover{background:#ebeaea}
+.rd__cols{display:flex;gap:3.3rem;margin-left:2rem}
+.rd__col{width:31rem}
+.rd__lnk{display:flex;align-items:center;justify-content:space-between;height:5.8rem;padding-top:1rem;font-size:1.8rem;line-height:1.2;border-bottom:1px solid #d9d9d9;transition:color .2s}
+.rd__lnk:first-child{height:4.8rem;padding-top:0}
+.rd__lnk .ic{width:2.4rem;height:2.4rem;opacity:0;transition:opacity .2s}
+.rd__lnk:hover,.rd__lnk.is-red{color:#cf0522}
+.rd__lnk:hover .ic{opacity:1}
+.rd__news{margin-left:auto;width:31rem;margin-right:1.4rem}
+.rd__cap{font-size:1.4rem;line-height:1.2;color:rgba(0,0,0,.5)}
+.rd__item{position:relative;display:block;padding:2rem 0;border-bottom:1px solid #d9d9d9;cursor:pointer}
+.rd__item:last-child{border:0}
+.rd__num{font-size:1.4rem;color:#cf0522}
+.rd__it{margin-top:1rem;width:30rem;font-size:1.8rem;line-height:1.2;transition:color .2s}
+.rd__item:hover .rd__it{color:#cf0522}
+.rd__item .ic{position:absolute;right:0;top:2rem;width:2rem;height:2rem}
 
+/* ---------- бургер ---------- */
+.rb{position:fixed;z-index:1000;left:0;right:0;top:0;bottom:0;background:#fff;padding:9.6rem 3.2rem 3.2rem;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+body.is-burger .rb{opacity:1;visibility:visible;transition:opacity .3s}
+body.is-burger{overflow:hidden}
+.rb__in{width:100%;max-width:70.4rem;flex:1;display:flex;flex-direction:column}
+.rb__search{display:flex;align-items:center;gap:1.6rem;height:5.6rem;padding:0 1.6rem;background:#f3f3f3}
+.rb__search .ic{width:2.4rem;height:2.4rem}
+.rb__search input{flex:1;border:0;background:none;font:inherit;font-size:1.4rem;outline:0;color:#000}
+.rb__search input::placeholder{color:rgba(0,0,0,.5)}
+.rb__lvl{margin-top:2.4rem}
+.rb__lvl[hidden]{display:none}
+.rb__big{display:flex;align-items:center;justify-content:space-between;height:6.9rem;border-bottom:2px solid #f3f3f3;font-size:3.2rem;line-height:1.2;cursor:pointer;transition:color .2s}
+.rb__big:hover{color:#cf0522}
+.rb__big .ic{width:2.4rem;height:2.4rem}
+.rb__back{display:flex;align-items:center;gap:1.2rem;height:5.6rem;font-size:1.4rem;cursor:pointer}
+.rb__back .ic{width:2.4rem;height:2.4rem}
+.rb__sm{display:block;padding:.8rem 0 1.2rem;font-size:1.8rem;line-height:1.2;cursor:pointer;transition:color .2s}
+.rb__sm:hover{color:#cf0522}
+.rb__sm.is-red{color:#cf0522}
+.rb__btns{display:flex;gap:1.7rem;margin-top:auto;padding-top:4.4rem}
+.rb__btns a{flex:1;display:flex;align-items:center;justify-content:center;height:5.6rem;font-size:1.4rem;background:#f3f3f3}
+.rb__btns a.red{background:#cf0522;color:#fff}
+@media (min-width:991px){
+  .rb{left:auto;width:76.8rem;box-shadow:-2rem 0 6rem rgba(0,0,0,.08);padding-top:11.5rem}
+  .rb-shade{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  body.is-burger .rb-shade{opacity:1;visibility:visible;transition:opacity .3s}
+}
 
+/* ---------- отступ первой секции сайта ---------- */
+.fs + .section{padding-top:0!important}
 
+/* ======== 768 ======== */
+@media (max-width:990px){
+  .rh{height:8.8rem;padding:0 .8rem 0 3.2rem}
+  .rh__nav{display:none}
+  .rh__right{height:7.2rem}
+  .rh .rh__eng{margin-right:2.2rem;padding:0 1.2rem}
+  .rh__dd{height:7.2rem;width:12.9rem;padding:0 2rem;justify-content:space-between}
+  .rh__box{height:7.2rem;width:9.6rem;justify-content:center}
+  .fs{padding:11rem 0 6.4rem}
+  .fs__top{height:auto;padding:0 3.2rem}
+  .fs__h1{position:static;font-size:4.5rem;line-height:1.06;width:68rem}
+  .fs__lead{position:static;width:58rem;margin-top:2.4rem;font-size:1.8rem}
+  .fs__tasks{position:static;margin:4rem 0 0 0;display:grid;grid-template-columns:17.6rem 17.6rem 17.6rem 1fr}
+  .fs__task{border-left:0;border-right:1px solid #d9d9d9;padding:.8rem 1.6rem 0 0;height:12.8rem}
+  .fs__task:last-child{border-right:0}
+  .fs__task + .fs__task{padding-left:1.6rem}
+  .fs__task span{width:auto}
+  .fs__nav{position:static;justify-content:flex-end;margin-top:2.4rem}
+  .fs__cnt{margin-right:1.9rem}
+  .fs__view,.fs__five{display:none!important}
+  .fs__m{display:flex;gap:3.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 3.2rem;margin-top:2.4rem;scrollbar-width:none;scroll-padding:0 3.2rem}
+  .fs__m::-webkit-scrollbar{display:none}
+  .fs__m .cd{width:33.6rem;scroll-snap-align:start}
+  .fs__m .cd__t{width:auto}
+  .rd,.rd-shade{display:none!important}
+  .rb{padding:11.2rem 3.2rem 3.2rem}
+}
+@media (min-width:991px){.fs__m{display:none!important}}
+/* ======== 360 ======== */
+@media (max-width:640px){
+  .rh{height:5.6rem;padding:0 0 0 2rem}
+  .rh__logo{width:10.6rem;height:1.6rem}
+  .rh .rh__eng{display:none}
+  .rh__right{height:5.6rem}
+  .rh__dd{height:5.6rem;width:9.6rem;padding:0;justify-content:center}
+  .rh__dd .ic{display:none}
+  .rh__box{height:5.6rem;width:8.4rem;gap:1.2rem;padding:0}
+  .rh__box .ic{width:2.4rem;height:2.4rem}
+  body.is-burger .rh__box{width:8.4rem}
+  .fs{padding:8rem 0 4.8rem}
+  .fs__top{padding:0 2rem}
+  .fs__h1{font-size:3.2rem;line-height:1.1;width:30rem}
+  .fs__lead,.fs__tasks{display:none}
+  .fs__nav{justify-content:space-between;margin-top:3.2rem}
+  .fs__m{gap:.8rem;padding:0 2rem;scroll-padding:0 2rem;margin-top:1.6rem}
+  .fs__m .cd{width:28rem}
+  .rb{padding:7.2rem 2rem 2rem}
+  .rb__search{height:5.2rem}
+  .rb__lvl{margin-top:1.6rem}
+  .rb__big{height:6rem;font-size:2.4rem}
+  .rb__btns{flex-direction:column;gap:.8rem;margin-top:4rem;padding-top:0}
+  .rb__btns a{flex:none;height:4.8rem}
+}
+/* ≥1601: сайт считает 1rem от 1920 — масштабируем новые блоки, чтобы сетка шла на всю ширину */
+@media (min-width:1601px){.rh,.fs,.rd,.rb{zoom:1.33333}.rh,.fs,.rd{--side:4.5715rem}:root{--container-gap:6.0954rem}}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<link href="assets/css/app.css" rel="stylesheet"/><link href="assets/css/main.css" rel="stylesheet"/><link href="assets/css/theme.css" rel="stylesheet"/>
-<link href="assets/css/variants.css" rel="stylesheet"/><link href="data:," rel="icon"/></head>
+/* на низких экранах картинки ленты ужимаются по высоте, чтобы карточки помещались в экран */
+.fs{--k:1}
+@media (min-width:991px){
+  .fs__slide .cd__img{aspect-ratio:auto;height:calc(var(--cwid) * var(--k))}
+  .fs__five .cd__img{aspect-ratio:auto;height:calc((100cqw - 3.2rem) / 5 * var(--k))}
+  .fs__slide .cw,.fs__slide .cf{height:calc(var(--cwid) * var(--k) + 11.6rem)}
+}
+</style>
+</head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-	<symbol id="logo" viewBox="0 0 225 34" fill="none">
-		<path d="M224.001 1.67187V6.91547H211.216V32.5361H205.132V14.3009L211.205 6.91334H195.545V1.67187H224.001Z" fill="currentColor"/>
-		<path d="M189.759 14.4203V19.6085H173.113V32.5361H167.029V1.67187H190.926V6.91547H173.113V14.4203H189.759Z" fill="currentColor"/>
-		<path d="M152.844 32.4466C150.905 32.9543 148.52 33.2061 145.687 33.2061C142.854 33.2061 140.454 32.9522 138.485 32.4466C136.548 31.9389 134.878 31.0749 133.476 29.8526C132.075 28.6302 131.045 26.9897 130.39 24.9332C129.762 22.8448 129.451 20.2507 129.451 17.1489C129.451 14.0471 129.792 11.3037 130.479 9.18538C131.164 7.0393 132.224 5.38388 133.656 4.21911C135.117 3.02661 136.785 2.19036 138.665 1.71464C140.574 1.23679 142.914 1 145.687 1C148.461 1 150.743 1.23892 152.621 1.71464C154.53 2.1925 156.215 3.02661 157.676 4.21911C159.138 5.38174 160.211 7.03717 160.896 9.18538C161.582 11.3037 161.926 13.9575 161.926 17.1489C161.926 20.3403 161.597 22.8448 160.94 24.9332C160.285 26.9897 159.257 28.6302 157.856 29.8526C156.454 31.0749 154.784 31.941 152.844 32.4466ZM141.124 27.4825C142.289 27.7214 143.808 27.8409 145.687 27.8409C147.567 27.8409 149.073 27.7214 150.206 27.4825C151.338 27.2137 152.352 26.7081 153.248 25.9615C154.171 25.217 154.813 24.1269 155.17 22.6954C155.558 21.264 155.752 19.4144 155.752 17.1489C155.752 14.8834 155.558 12.8994 155.17 11.468C154.813 10.0067 154.171 8.91873 153.248 8.20194C152.322 7.45743 151.294 6.96463 150.161 6.72571C149.058 6.48678 147.567 6.36732 145.687 6.36732C143.808 6.36732 142.259 6.48678 141.124 6.72571C140.021 6.93477 139.008 7.41263 138.082 8.15714C137.158 8.90165 136.504 10.0067 136.115 11.468C135.757 12.8994 135.578 14.7938 135.578 17.1489C135.578 19.504 135.757 21.3088 136.115 22.7402C136.504 24.1418 137.143 25.2148 138.039 25.9615C138.963 26.706 139.991 27.2137 141.124 27.4825Z" fill="currentColor"/>
-		<path d="M110.43 33.2078C105.419 33.2078 101.722 32.3737 99.3368 30.7034C96.9518 29.033 95.7146 26.2299 95.625 22.294H102.065C102.185 24.5318 102.914 26.0656 104.256 26.9019C105.598 27.7061 107.642 28.1093 110.385 28.1093C113.517 28.1093 115.648 27.7659 116.781 27.0811C117.943 26.3942 118.526 25.3211 118.526 23.8598C118.526 23.3521 118.436 22.9063 118.257 22.518C118.078 22.1297 117.869 21.8183 117.63 21.5793C117.391 21.3404 117.032 21.1314 116.557 20.9543C116.079 20.7751 115.648 20.6407 115.26 20.5511C114.901 20.4615 114.381 20.357 113.694 20.2375L104.525 18.4477C101.782 17.9101 99.7527 16.9565 98.4408 15.5848C97.1587 14.2131 96.5166 12.3487 96.5166 9.99352C96.5166 7.27999 97.6045 5.10192 99.7826 3.46357C101.991 1.82308 105.538 1.0039 110.43 1.0039C115.321 1.0039 118.585 1.80814 120.853 3.41876C123.148 4.99952 124.386 7.74292 124.565 11.6489H118.436C118.257 9.47087 117.542 8.01171 116.288 7.26507C115.036 6.48855 113.096 6.10243 110.473 6.10243C107.49 6.10243 105.434 6.44589 104.299 7.13067C103.196 7.81758 102.643 8.74129 102.643 9.90393C102.643 10.8575 102.957 11.6191 103.582 12.1844C104.239 12.722 105.297 13.123 106.758 13.3918L115.616 15.0473C118.807 15.6446 121.118 16.5683 122.549 17.8205C124.01 19.0429 124.742 20.9671 124.742 23.591C124.742 26.7824 123.669 29.1823 121.521 30.793C119.375 32.4036 115.676 33.2078 110.428 33.2078H110.43Z" fill="currentColor"/>
-		<path d="M93.7916 32.5361H85.6509L73.1713 17.0144L85.4718 1.67187H93.077L80.273 16.9248L93.7916 32.5361ZM71.6055 1.67187V32.5361H65.5215V1.67187H71.6055Z" fill="currentColor"/>
-		<path d="M59.0044 27.3032V32.5361H34.7148V1.67187H58.9594V6.90481H40.7988V14.4203H57.5792V19.6085H40.7988V27.3032H59.0044Z" fill="currentColor"/>
-		<path d="M28.7411 32.5361H20.7841L8.65001 17.4581H16.1548C18.1836 17.4581 19.6085 17.2235 20.5941 16.3296C21.5796 15.4358 22.1492 14.3841 22.1492 12.1761C22.1492 9.9682 21.4879 8.76929 20.5941 8.02264C19.7301 7.27813 18.1494 6.90481 15.8519 6.90481H7.08401V32.5361H1V1.67187H16.7456C20.7413 1.67187 23.6341 2.68945 25.4239 4.30007C27.2436 5.88083 28.2762 7.81785 28.2762 11.8817C28.2762 15.9456 26.5972 18.0682 25.4239 19.0368C23.9776 20.2314 21.8913 20.9439 18.7831 20.9908L28.7411 32.534V32.5361Z" fill="currentColor"/>
-	</symbol>
-	<symbol id="search" viewBox="0 0 32 32" fill="none">
-		<path d="M26.9997 15.3336C26.9997 8.8904 21.7768 3.6668 15.3336 3.66663C8.89033 3.66663 3.66666 8.8903 3.66666 15.3336C3.66683 21.7768 8.89043 26.9996 15.3336 26.9996C21.7767 26.9995 26.9995 21.7767 26.9997 15.3336ZM28.9997 15.3336C28.9995 22.8813 22.8813 28.9995 15.3336 28.9996C7.78587 28.9996 1.66683 22.8814 1.66666 15.3336C1.66666 7.78573 7.78576 1.66663 15.3336 1.66663C22.8814 1.6668 28.9997 7.78583 28.9997 15.3336Z" fill="currentColor"/>
-		<path d="M25.9596 25.9596C26.3501 25.5691 26.9832 25.5691 27.3737 25.9596L30.0407 28.6266C30.4309 29.0171 30.4311 29.6502 30.0407 30.0406C29.6503 30.4311 29.0172 30.4308 28.6266 30.0406L25.9596 27.3737C25.5691 26.9831 25.5691 26.3501 25.9596 25.9596Z" fill="currentColor"/>
-	</symbol>
-	<symbol id="menu" viewBox="0 0 32 32" fill="none">
-		<path d="M28 8.58337C28.4142 8.58337 28.75 8.91916 28.75 9.33337C28.75 9.74759 28.4142 10.0834 28 10.0834H4C3.58579 10.0834 3.25 9.74759 3.25 9.33337C3.25 8.91916 3.58579 8.58337 4 8.58337H28Z" fill="currentColor"/>
-		<path d="M28 15.25C28.4142 15.25 28.75 15.5858 28.75 16C28.75 16.4142 28.4142 16.75 28 16.75H4C3.58579 16.75 3.25 16.4142 3.25 16C3.25 15.5858 3.58579 15.25 4 15.25H28Z" fill="currentColor"/>
-		<path d="M28 21.9166C28.4142 21.9166 28.75 22.2524 28.75 22.6666C28.75 23.0808 28.4142 23.4166 28 23.4166H4C3.58579 23.4166 3.25 23.0808 3.25 22.6666C3.25 22.2524 3.58579 21.9166 4 21.9166H28Z" fill="currentColor"/>
-	</symbol>
-	<symbol id="arrow" viewBox="0 0 32 32" fill="none">
-		<path d="M16 29.3333C23.3638 29.3333 29.3333 23.3638 29.3333 16C29.3333 8.63616 23.3638 2.66663 16 2.66663C8.63621 2.66663 2.66667 8.63616 2.66667 16C2.66667 23.3638 8.63621 29.3333 16 29.3333Z" fill="currentColor"/>
-		<path d="M17.68 21.7066C17.4267 21.7066 17.1733 21.6133 16.9733 21.4133L12.2667 16.7066C11.88 16.32 11.88 15.68 12.2667 15.2933L16.9733 10.5866C17.36 10.2 18 10.2 18.3867 10.5866C18.7733 10.9733 18.7733 11.6133 18.3867 12L14.3867 16L18.3867 20C18.7733 20.3866 18.7733 21.0266 18.3867 21.4133C18.2 21.6133 17.9467 21.7066 17.68 21.7066Z" fill="var(--color-arrow)"/>
-	</symbol>
-	<symbol id="arrow-fill" viewBox="0 0 32 32" fill="none">
-		<path d="M16 29.3332C23.3638 29.3332 29.3333 23.3636 29.3333 15.9998C29.3333 8.63604 23.3638 2.6665 16 2.6665C8.63616 2.6665 2.66663 8.63604 2.66663 15.9998C2.66663 23.3636 8.63616 29.3332 16 29.3332Z" fill="currentColor"/>
-		<path d="M22.3308 9.3335H15.8908C15.3441 9.3335 14.8908 9.78683 14.8908 10.3335C14.8908 10.8802 15.3441 11.3335 15.8908 11.3335H19.9174L9.62411 21.6268C9.23744 22.0135 9.23744 22.6535 9.62411 23.0402C9.82411 23.2402 10.0774 23.3335 10.3308 23.3335C10.5841 23.3335 10.8374 23.2402 11.0374 23.0402L21.3308 12.7468V16.7735C21.3308 17.3202 21.7841 17.7735 22.3308 17.7735C22.8774 17.7735 23.3308 17.3202 23.3308 16.7735V10.3335C23.3308 9.78683 22.8774 9.3335 22.3308 9.3335Z" fill="var(--color-arrow)"/>
-	</symbol>
-	<symbol id="arrow-export" viewBox="0 0 32 32" fill="none">
-		<path d="M16 2.66699C23.3638 2.667 29.333 8.63621 29.333 16C29.333 23.3638 23.3638 29.333 16 29.333C8.63622 29.333 2.66701 23.3638 2.66699 16C2.66699 8.6362 8.6362 2.66699 16 2.66699ZM15.8906 9.33301C15.3441 9.33307 14.8908 9.78654 14.8906 10.333C14.8906 10.8796 15.344 11.3329 15.8906 11.333H19.917L9.62402 21.627C9.23751 22.0136 9.23743 22.6534 9.62402 23.04C9.82402 23.24 10.0777 23.333 10.3311 23.333C10.5842 23.3329 10.8372 23.2399 11.0371 23.04L21.3311 12.7471V16.7734C21.3311 17.3201 21.7844 17.7734 22.3311 17.7734C22.8776 17.7733 23.331 17.32 23.3311 16.7734V10.333C23.3309 9.78661 22.8775 9.33318 22.3311 9.33301H15.8906Z" fill="currentColor"/>
-	</symbol>
-	<symbol id="dropdown" viewBox="0 0 24 24" fill="none">
-		<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="white"/>
-		<path d="M7.7251 10.8725C7.7251 11.0625 7.7951 11.2525 7.9451 11.4025L11.4751 14.9325C11.7651 15.2225 12.2451 15.2225 12.5351 14.9325L16.0651 11.4025C16.3551 11.1125 16.3551 10.6325 16.0651 10.3425C15.7751 10.0525 15.2951 10.0525 15.0051 10.3425L12.0051 13.3425L9.0051 10.3425C8.7151 10.0525 8.2351 10.0525 7.9451 10.3425C7.7951 10.4825 7.7251 10.6725 7.7251 10.8725Z" fill="black"/>
-	</symbol>
-	<symbol id="menu-dropdown" viewBox="0 0 16 16" fill="none">
-		<path d="M4 7.23462C4 7.04789 4.06879 6.86117 4.21621 6.71375C4.50121 6.42875 4.97294 6.42875 5.25794 6.71375L8.20623 9.66204L11.1545 6.71375C11.4395 6.42875 11.9112 6.42875 12.1962 6.71375C12.4813 6.99875 12.4813 7.47048 12.1962 7.75548L8.72709 11.2246C8.44209 11.5096 7.97037 11.5096 7.68536 11.2246L4.21621 7.75548C4.06879 7.60807 4 7.42134 4 7.23462Z" fill="currentColor"/>
-	</symbol>
-	<symbol id="close-menu" viewBox="0 0 32 32" fill="none">
-		<path d="M25.9484 24.7504C26.2789 25.081 26.2789 25.6169 25.9484 25.9474C25.6179 26.278 25.082 26.278 24.7514 25.9474L5.59947 6.79549C5.26893 6.46495 5.26893 5.92903 5.59947 5.59849C5.93001 5.26795 6.46592 5.26795 6.79647 5.59849L25.9484 24.7504Z" fill="currentColor"/>
-		<path d="M6.79713 25.9475C6.46659 26.278 5.93068 26.278 5.60014 25.9475C5.2696 25.6169 5.2696 25.081 5.60014 24.7505L24.7521 5.59852C25.0826 5.26798 25.6185 5.26798 25.9491 5.59852C26.2796 5.92906 26.2796 6.46497 25.9491 6.79551L6.79713 25.9475Z" fill="currentColor"/>
-	</symbol>
-	<symbol id="check" viewBox="0 0 13 10" fill="none">
-		<path d="M0.71875 3.32013L4.94952 7.69513L11.7188 0.695129" stroke="currentColor" stroke-width="2"/>
-	</symbol>
+<header class="rh"><a aria-label="Рексофт" class="rh__logo"><svg aria-hidden="true" class="" fill="none" height="28" viewbox="0 0 185 28" width="185" xmlns="http://www.w3.org/2000/svg">
+<path d="M184.178 1.37679V5.69505H173.666V26.7944H168.664V11.7771L173.658 5.69329H160.781V1.37679H184.178Z" fill="black"></path>
+<path d="M156.024 11.8755V16.1481H142.338V26.7944H137.335V1.37679H156.984V5.69505H142.338V11.8755H156.024Z" fill="black"></path>
+<path d="M125.672 26.7207C124.078 27.1388 122.117 27.3461 119.787 27.3461C117.458 27.3461 115.485 27.1371 113.866 26.7207C112.273 26.3026 110.9 25.5911 109.747 24.5844C108.595 23.5778 107.748 22.2268 107.209 20.5332C106.694 18.8133 106.437 16.677 106.437 14.1226C106.437 11.5682 106.718 9.30891 107.283 7.56439C107.846 5.79703 108.718 4.43374 109.895 3.47452C111.096 2.49246 112.468 1.80379 114.013 1.41202C115.583 1.01849 117.507 0.823486 119.787 0.823486C122.068 0.823486 123.945 1.02025 125.488 1.41202C127.058 1.80554 128.443 2.49246 129.645 3.47452C130.846 4.43198 131.729 5.79527 132.292 7.56439C132.857 9.30891 133.139 11.4944 133.139 14.1226C133.139 16.7508 132.869 18.8133 132.329 20.5332C131.79 22.2268 130.945 23.5778 129.792 24.5844C128.64 25.5911 127.267 26.3043 125.672 26.7207ZM116.035 22.6326C116.993 22.8294 118.242 22.9277 119.787 22.9277C121.333 22.9277 122.571 22.8294 123.502 22.6326C124.434 22.4112 125.267 21.9949 126.004 21.38C126.763 20.7669 127.291 19.8691 127.584 18.6903C127.903 17.5115 128.063 15.9883 128.063 14.1226C128.063 12.2568 127.903 10.623 127.584 9.44418C127.291 8.24077 126.763 7.34479 126.004 6.7545C125.242 6.14137 124.397 5.73554 123.466 5.53877C122.559 5.34201 121.333 5.24363 119.787 5.24363C118.242 5.24363 116.969 5.34201 116.035 5.53877C115.129 5.71094 114.296 6.10447 113.534 6.7176C112.775 7.33073 112.236 8.24077 111.917 9.44418C111.622 10.623 111.475 12.1831 111.475 14.1226C111.475 16.0621 111.622 17.5484 111.917 18.7272C112.236 19.8814 112.762 20.7651 113.499 21.38C114.259 21.9931 115.104 22.4112 116.035 22.6326Z" fill="black"></path>
+<path d="M90.7979 27.3476C86.6777 27.3476 83.6379 26.6607 81.6769 25.2851C79.7159 23.9095 78.6987 21.6011 78.625 18.3597H83.9203C84.0186 20.2026 84.6185 21.4658 85.7218 22.1544C86.8251 22.8168 88.5054 23.1488 90.7611 23.1488C93.336 23.1488 95.0883 22.866 96.0197 22.302C96.9757 21.7363 97.4545 20.8526 97.4545 19.6492C97.4545 19.2311 97.3808 18.8639 97.2335 18.5442C97.0862 18.2244 96.9142 17.9679 96.7177 17.7712C96.5213 17.5744 96.2266 17.4023 95.8354 17.2564C95.4425 17.1089 95.0883 16.9982 94.7691 16.9244C94.4744 16.8506 94.0463 16.7645 93.4815 16.6662L85.9428 15.1922C83.6871 14.7495 82.0189 13.9642 80.9402 12.8345C79.886 11.7049 79.3582 10.1694 79.3582 8.22992C79.3582 5.99525 80.2526 4.20154 82.0435 2.85231C83.8589 1.50131 86.7759 0.826702 90.7979 0.826702C94.8199 0.826702 97.5036 1.48901 99.3681 2.81541C101.255 4.11721 102.273 6.37648 102.42 9.59321H97.3808C97.2335 7.7995 96.6458 6.59784 95.6144 5.98295C94.5848 5.34347 92.9905 5.02549 90.833 5.02549C88.3809 5.02549 86.6899 5.30833 85.7568 5.87227C84.8499 6.43797 84.3957 7.19867 84.3957 8.15613C84.3957 8.94143 84.6536 9.56861 85.1675 10.0342C85.7078 10.4769 86.5777 10.8072 87.7792 11.0285L95.062 12.3918C97.6861 12.8837 99.5857 13.6444 100.763 14.6757C101.964 15.6823 102.566 17.267 102.566 19.4279C102.566 22.0561 101.683 24.0325 99.9171 25.3589C98.1526 26.6853 95.1111 27.3476 90.7962 27.3476H90.7979Z" fill="black"></path>
+<path d="M77.1175 26.7944H70.4241L60.1631 14.0118L70.2768 1.37679H76.53L66.0023 13.938L77.1175 26.7944ZM58.8757 1.37679V26.7944H53.8733V1.37679H58.8757Z" fill="black"></path>
+<path d="M48.5148 22.4849V26.7944H28.5434V1.37679H48.4778V5.68627H33.5458V11.8755H47.343V16.1481H33.5458V22.4849H48.5148Z" fill="black"></path>
+<path d="M23.6316 26.7944H17.0892L7.11227 14.3772H13.2829C14.951 14.3772 16.1226 14.184 16.9329 13.4479C17.7433 12.7118 18.2116 11.8457 18.2116 10.0274C18.2116 8.20906 17.6679 7.22172 16.9329 6.60684C16.2226 5.99371 14.9229 5.68627 13.0338 5.68627H5.82467V26.7944H0.822266V1.37679H13.7687C17.054 1.37679 19.4325 2.2148 20.9042 3.54119C22.4004 4.84299 23.2493 6.43819 23.2493 9.78492C23.2493 13.1317 21.8689 14.8797 20.9042 15.6773C19.7149 16.6611 17.9995 17.2479 15.4439 17.2865L23.6316 26.7927V26.7944Z" fill="black"></path>
+</svg></a><nav class="rh__nav"><button data-drawer="ind" type="button">Индустрии<svg aria-hidden="true" class="ic" fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 7.23462C4 7.04789 4.06879 6.86117 4.21621 6.71375C4.50121 6.42875 4.97294 6.42875 5.25794 6.71375L8.20623 9.66204L11.1545 6.71375C11.4395 6.42875 11.9112 6.42875 12.1962 6.71375C12.4813 6.99875 12.4813 7.47048 12.1962 7.75548L8.72709 11.2246C8.44209 11.5096 7.97037 11.5096 7.68536 11.2246L4.21621 7.75548C4.06879 7.60807 4 7.42134 4 7.23462Z" fill="black"></path>
+</svg></button><button data-drawer="srv" type="button">Услуги<svg aria-hidden="true" class="ic" fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 7.23462C4 7.04789 4.06879 6.86117 4.21621 6.71375C4.50121 6.42875 4.97294 6.42875 5.25794 6.71375L8.20623 9.66204L11.1545 6.71375C11.4395 6.42875 11.9112 6.42875 12.1962 6.71375C12.4813 6.99875 12.4813 7.47048 12.1962 7.75548L8.72709 11.2246C8.44209 11.5096 7.97037 11.5096 7.68536 11.2246L4.21621 7.75548C4.06879 7.60807 4 7.42134 4 7.23462Z" fill="black"></path>
+</svg></button><button type="button">Решения</button><button type="button">Кейсы</button><button data-drawer="pub" type="button">Публикации<svg aria-hidden="true" class="ic" fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 7.23462C4 7.04789 4.06879 6.86117 4.21621 6.71375C4.50121 6.42875 4.97294 6.42875 5.25794 6.71375L8.20623 9.66204L11.1545 6.71375C11.4395 6.42875 11.9112 6.42875 12.1962 6.71375C12.4813 6.99875 12.4813 7.47048 12.1962 7.75548L8.72709 11.2246C8.44209 11.5096 7.97037 11.5096 7.68536 11.2246L4.21621 7.75548C4.06879 7.60807 4 7.42134 4 7.23462Z" fill="black"></path>
+</svg></button><button type="button">Карьера</button></nav><div class="rh__right"><button class="rh__eng" type="button">ENG</button><a class="rh__dd">Deep Dive<svg aria-hidden="true" class="ic" fill="none" height="9" viewbox="0 0 6 9" width="6" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.7475 8.5575C0.5575 8.5575 0.3675 8.4875 0.2175 8.3375C-0.0725 8.0475 -0.0725 7.5675 0.2175 7.2775L3.2175 4.2775L0.2175 1.2775C-0.0725 0.9875 -0.0725 0.5075 0.2175 0.2175C0.5075 -0.0725 0.9875 -0.0725 1.2775 0.2175L4.8075 3.7475C5.0975 4.0375 5.0975 4.5175 4.8075 4.8075L1.2775 8.3375C1.1275 8.4875 0.9375 8.5575 0.7475 8.5575Z" fill="white"></path>
+</svg></a><div class="rh__box"><button aria-label="Поиск" class="rh__search" type="button"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.2498 11.5002C20.2498 6.66783 16.3326 2.75013 11.5002 2.75C6.66775 2.75 2.75 6.66775 2.75 11.5002C2.75013 16.3326 6.66783 20.2498 11.5002 20.2498C16.3325 20.2496 20.2496 16.3325 20.2498 11.5002ZM21.7498 11.5002C21.7496 17.161 17.161 21.7496 11.5002 21.7498C5.83941 21.7498 1.25013 17.1611 1.25 11.5002C1.25 5.83933 5.83933 1.25 11.5002 1.25C17.1611 1.25013 21.7498 5.83941 21.7498 11.5002Z" fill="white"></path>
+<path d="M19.4697 19.4697C19.7626 19.1768 20.2374 19.1768 20.5303 19.4697L22.5305 21.47C22.8232 21.7629 22.8233 22.2377 22.5305 22.5305C22.2377 22.8233 21.7629 22.8232 21.47 22.5305L19.4697 20.5303C19.1768 20.2374 19.1768 19.7626 19.4697 19.4697Z" fill="white"></path>
+</svg></button><button aria-label="Меню" class="rh__menu" type="button"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 6.4375C21.3107 6.4375 21.5625 6.68934 21.5625 7C21.5625 7.31066 21.3107 7.5625 21 7.5625H3C2.68934 7.5625 2.4375 7.31066 2.4375 7C2.4375 6.68934 2.68934 6.4375 3 6.4375H21Z" fill="white"></path>
+<path d="M21 11.4375C21.3107 11.4375 21.5625 11.6893 21.5625 12C21.5625 12.3106 21.3107 12.5625 21 12.5625H3C2.68934 12.5625 2.4375 12.3106 2.4375 12C2.4375 11.6893 2.68934 11.4375 3 11.4375H21Z" fill="white"></path>
+<path d="M21 16.4374C21.3107 16.4374 21.5625 16.6893 21.5625 16.9999C21.5625 17.3106 21.3107 17.5624 21 17.5624H3C2.68934 17.5624 2.4375 17.3106 2.4375 16.9999C2.4375 16.6893 2.68934 16.4374 3 16.4374H21Z" fill="white"></path>
+</svg></button><button aria-label="Закрыть" class="rh__close" type="button"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.4613 18.5628C19.7092 18.8107 19.7092 19.2127 19.4613 19.4606C19.2134 19.7085 18.8115 19.7085 18.5636 19.4606L4.1996 5.09662C3.9517 4.84871 3.9517 4.44678 4.1996 4.19887C4.44751 3.95096 4.84944 3.95096 5.09735 4.19887L19.4613 18.5628Z" fill="white"></path>
+<path d="M5.09785 19.4606C4.84994 19.7085 4.44801 19.7085 4.2001 19.4606C3.9522 19.2127 3.9522 18.8107 4.2001 18.5628L18.5641 4.19889C18.812 3.95098 19.2139 3.95098 19.4618 4.19889C19.7097 4.44679 19.7097 4.84873 19.4618 5.09664L5.09785 19.4606Z" fill="white"></path>
+</svg></button></div></div></header><div class="rd-shade"></div><div class="rd" data-id="ind"><div class="rd__in"><div class="rd__side"><p class="rd__h">Индустрии</p><p class="rd__txt">Команды специализируются на конкретных индустриях и владеют лучшими отраслевыми практиками</p><a class="rd__all">Все индустрии</a></div><div class="rd__cols"><div class="rd__col"><a class="rd__lnk">АПК<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Горная добыча<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Государство<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Нефть и газ<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Ритейл<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div><div class="rd__col"><a class="rd__lnk">Страхование<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Финансы<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Транспорт и логистика<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Энергетика<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div></div><div class="rd__news"><p class="rd__cap">Последние новости</p><a class="rd__item"><span class="rd__num">[ 01 ]</span><p class="rd__it">Рексофт и «Ведомости» представляют совместный проект «Главные действующие лица российского рынка ИИ»</p><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__item"><span class="rd__num">[ 02 ]</span><p class="rd__it">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div></div></div><div class="rd" data-id="srv"><div class="rd__in"><div class="rd__side"><p class="rd__h">Услуги</p><p class="rd__txt">Помогаем бизнесу получать системные эффекты от использования технологий</p><a class="rd__all">Все услуги</a></div><div class="rd__cols"><div class="rd__col"><a class="rd__lnk">Консалтинг<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Промышленная автоматизация<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Заказная разработка<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Внедрение и интеграция бизнес-приложений<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Информационная безопасность<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div><div class="rd__col"><a class="rd__lnk">Искусственный интеллект<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">ИТ-инфраструктура<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Обработка данных и сквозная аналитика<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">MES<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div></div><div class="rd__news"><p class="rd__cap">Последние новости</p><a class="rd__item"><span class="rd__num">[ 01 ]</span><p class="rd__it">Рексофт и «Ведомости» представляют совместный проект «Главные действующие лица российского рынка ИИ»</p><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__item"><span class="rd__num">[ 02 ]</span><p class="rd__it">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div></div></div><div class="rd" data-id="pub"><div class="rd__in"><div class="rd__side"><p class="rd__h">Публикации</p><p class="rd__txt">Новости компании, аналитика и интервью Deep Dive</p><a class="rd__all">Все публикации</a></div><div class="rd__cols"><div class="rd__col"><a class="rd__lnk">Новости<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk">Аналитика<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__lnk is-red">Deep Dive<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div></div><div class="rd__news"><p class="rd__cap">Последние новости</p><a class="rd__item"><span class="rd__num">[ 01 ]</span><p class="rd__it">Рексофт и «Ведомости» представляют совместный проект «Главные действующие лица российского рынка ИИ»</p><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#cf0522" r="10"></circle><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a><a class="rd__item"><span class="rd__num">[ 02 ]</span><p class="rd__it">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a></div></div></div><div class="rb-shade"></div><div class="rb"><div class="rb__in"><label class="rb__search"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 11.5C21 16.7467 16.7467 21 11.5 21C6.25329 21 2 16.7467 2 11.5C2 6.25329 6.25329 2 11.5 2C16.7467 2 21 6.25329 21 11.5Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M22 22L20 20" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg><input placeholder="Введите запрос" type="text"/></label><div class="rb__lvl" data-lvl="main"><a class="rb__big">О нас</a><a class="rb__big" data-go="ind">Индустрии<svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.92893 19.0709C8.83417 22.9762 15.1658 22.9762 19.0711 19.0709C22.9763 15.1657 22.9763 8.83405 19.0711 4.92881C15.1658 1.02357 8.83417 1.02357 4.92893 4.92881C1.02369 8.83405 1.02369 15.1657 4.92893 19.0709Z" fill="#F5F4F4"></path>
+<path d="M18.8926 11.8217L15.4772 8.4064C15.1873 8.11649 14.7065 8.11649 14.4166 8.4064C14.1267 8.69631 14.1267 9.17715 14.4166 9.46706L16.552 11.6025L5.6343 11.6025C5.22418 11.6025 4.88477 11.9419 4.88477 12.3521C4.88477 12.5642 4.96962 12.748 5.10397 12.8824C5.23832 13.0167 5.42217 13.1016 5.6343 13.1016L16.552 13.1016L14.4166 15.2371C14.1267 15.527 14.1267 16.0078 14.4166 16.2977C14.7065 16.5876 15.1873 16.5876 15.4772 16.2977L18.8926 12.8824C19.1825 12.5925 19.1825 12.1116 18.8926 11.8217Z" fill="black"></path>
+</svg></a><a class="rb__big" data-go="srv">Услуги<svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.92893 19.0709C8.83417 22.9762 15.1658 22.9762 19.0711 19.0709C22.9763 15.1657 22.9763 8.83405 19.0711 4.92881C15.1658 1.02357 8.83417 1.02357 4.92893 4.92881C1.02369 8.83405 1.02369 15.1657 4.92893 19.0709Z" fill="#F5F4F4"></path>
+<path d="M18.8926 11.8217L15.4772 8.4064C15.1873 8.11649 14.7065 8.11649 14.4166 8.4064C14.1267 8.69631 14.1267 9.17715 14.4166 9.46706L16.552 11.6025L5.6343 11.6025C5.22418 11.6025 4.88477 11.9419 4.88477 12.3521C4.88477 12.5642 4.96962 12.748 5.10397 12.8824C5.23832 13.0167 5.42217 13.1016 5.6343 13.1016L16.552 13.1016L14.4166 15.2371C14.1267 15.527 14.1267 16.0078 14.4166 16.2977C14.7065 16.5876 15.1873 16.5876 15.4772 16.2977L18.8926 12.8824C19.1825 12.5925 19.1825 12.1116 18.8926 11.8217Z" fill="black"></path>
+</svg></a><a class="rb__big">Решения</a><a class="rb__big">Кейсы</a><a class="rb__big" data-go="pub">Публикации<svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.92893 19.0709C8.83417 22.9762 15.1658 22.9762 19.0711 19.0709C22.9763 15.1657 22.9763 8.83405 19.0711 4.92881C15.1658 1.02357 8.83417 1.02357 4.92893 4.92881C1.02369 8.83405 1.02369 15.1657 4.92893 19.0709Z" fill="#F5F4F4"></path>
+<path d="M18.8926 11.8217L15.4772 8.4064C15.1873 8.11649 14.7065 8.11649 14.4166 8.4064C14.1267 8.69631 14.1267 9.17715 14.4166 9.46706L16.552 11.6025L5.6343 11.6025C5.22418 11.6025 4.88477 11.9419 4.88477 12.3521C4.88477 12.5642 4.96962 12.748 5.10397 12.8824C5.23832 13.0167 5.42217 13.1016 5.6343 13.1016L16.552 13.1016L14.4166 15.2371C14.1267 15.527 14.1267 16.0078 14.4166 16.2977C14.7065 16.5876 15.1873 16.5876 15.4772 16.2977L18.8926 12.8824C19.1825 12.5925 19.1825 12.1116 18.8926 11.8217Z" fill="black"></path>
+</svg></a><a class="rb__big">Контакты</a></div><div class="rb__lvl" data-lvl="ind" hidden=""><a class="rb__back" data-go="main"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#f3f3f3" r="10"></circle><path d="M17 12H7m4-4-4 4 4 4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Назад к меню</a><a class="rb__sm">Все индустрии</a><a class="rb__sm">АПК</a><a class="rb__sm">Горная добыча</a><a class="rb__sm">Государство</a><a class="rb__sm">Нефть и газ</a><a class="rb__sm">Ритейл</a><a class="rb__sm">Страхование</a><a class="rb__sm">Финансы</a><a class="rb__sm">Транспорт и логистика</a><a class="rb__sm">Энергетика</a></div><div class="rb__lvl" data-lvl="srv" hidden=""><a class="rb__back" data-go="main"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#f3f3f3" r="10"></circle><path d="M17 12H7m4-4-4 4 4 4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Назад к меню</a><a class="rb__sm">Все услуги</a><a class="rb__sm">Консалтинг</a><a class="rb__sm">Промышленная автоматизация</a><a class="rb__sm">Заказная разработка</a><a class="rb__sm">Внедрение и интеграция бизнес-приложений</a><a class="rb__sm">Информационная безопасность</a><a class="rb__sm">Искусственный интеллект</a><a class="rb__sm">ИТ-инфраструктура</a><a class="rb__sm">Обработка данных и сквозная аналитика</a><a class="rb__sm">MES</a></div><div class="rb__lvl" data-lvl="pub" hidden=""><a class="rb__back" data-go="main"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#f3f3f3" r="10"></circle><path d="M17 12H7m4-4-4 4 4 4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Назад к меню</a><a class="rb__sm">Новости</a><a class="rb__sm">Аналитика</a><a class="rb__sm is-red">Deep Dive</a></div><div class="rb__btns"><a class="red">Карьера</a><a>Связаться с нами</a></div></div></div>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol fill="none" id="logo" viewbox="0 0 225 34">
+<path d="M224.001 1.67187V6.91547H211.216V32.5361H205.132V14.3009L211.205 6.91334H195.545V1.67187H224.001Z" fill="currentColor"></path>
+<path d="M189.759 14.4203V19.6085H173.113V32.5361H167.029V1.67187H190.926V6.91547H173.113V14.4203H189.759Z" fill="currentColor"></path>
+<path d="M152.844 32.4466C150.905 32.9543 148.52 33.2061 145.687 33.2061C142.854 33.2061 140.454 32.9522 138.485 32.4466C136.548 31.9389 134.878 31.0749 133.476 29.8526C132.075 28.6302 131.045 26.9897 130.39 24.9332C129.762 22.8448 129.451 20.2507 129.451 17.1489C129.451 14.0471 129.792 11.3037 130.479 9.18538C131.164 7.0393 132.224 5.38388 133.656 4.21911C135.117 3.02661 136.785 2.19036 138.665 1.71464C140.574 1.23679 142.914 1 145.687 1C148.461 1 150.743 1.23892 152.621 1.71464C154.53 2.1925 156.215 3.02661 157.676 4.21911C159.138 5.38174 160.211 7.03717 160.896 9.18538C161.582 11.3037 161.926 13.9575 161.926 17.1489C161.926 20.3403 161.597 22.8448 160.94 24.9332C160.285 26.9897 159.257 28.6302 157.856 29.8526C156.454 31.0749 154.784 31.941 152.844 32.4466ZM141.124 27.4825C142.289 27.7214 143.808 27.8409 145.687 27.8409C147.567 27.8409 149.073 27.7214 150.206 27.4825C151.338 27.2137 152.352 26.7081 153.248 25.9615C154.171 25.217 154.813 24.1269 155.17 22.6954C155.558 21.264 155.752 19.4144 155.752 17.1489C155.752 14.8834 155.558 12.8994 155.17 11.468C154.813 10.0067 154.171 8.91873 153.248 8.20194C152.322 7.45743 151.294 6.96463 150.161 6.72571C149.058 6.48678 147.567 6.36732 145.687 6.36732C143.808 6.36732 142.259 6.48678 141.124 6.72571C140.021 6.93477 139.008 7.41263 138.082 8.15714C137.158 8.90165 136.504 10.0067 136.115 11.468C135.757 12.8994 135.578 14.7938 135.578 17.1489C135.578 19.504 135.757 21.3088 136.115 22.7402C136.504 24.1418 137.143 25.2148 138.039 25.9615C138.963 26.706 139.991 27.2137 141.124 27.4825Z" fill="currentColor"></path>
+<path d="M110.43 33.2078C105.419 33.2078 101.722 32.3737 99.3368 30.7034C96.9518 29.033 95.7146 26.2299 95.625 22.294H102.065C102.185 24.5318 102.914 26.0656 104.256 26.9019C105.598 27.7061 107.642 28.1093 110.385 28.1093C113.517 28.1093 115.648 27.7659 116.781 27.0811C117.943 26.3942 118.526 25.3211 118.526 23.8598C118.526 23.3521 118.436 22.9063 118.257 22.518C118.078 22.1297 117.869 21.8183 117.63 21.5793C117.391 21.3404 117.032 21.1314 116.557 20.9543C116.079 20.7751 115.648 20.6407 115.26 20.5511C114.901 20.4615 114.381 20.357 113.694 20.2375L104.525 18.4477C101.782 17.9101 99.7527 16.9565 98.4408 15.5848C97.1587 14.2131 96.5166 12.3487 96.5166 9.99352C96.5166 7.27999 97.6045 5.10192 99.7826 3.46357C101.991 1.82308 105.538 1.0039 110.43 1.0039C115.321 1.0039 118.585 1.80814 120.853 3.41876C123.148 4.99952 124.386 7.74292 124.565 11.6489H118.436C118.257 9.47087 117.542 8.01171 116.288 7.26507C115.036 6.48855 113.096 6.10243 110.473 6.10243C107.49 6.10243 105.434 6.44589 104.299 7.13067C103.196 7.81758 102.643 8.74129 102.643 9.90393C102.643 10.8575 102.957 11.6191 103.582 12.1844C104.239 12.722 105.297 13.123 106.758 13.3918L115.616 15.0473C118.807 15.6446 121.118 16.5683 122.549 17.8205C124.01 19.0429 124.742 20.9671 124.742 23.591C124.742 26.7824 123.669 29.1823 121.521 30.793C119.375 32.4036 115.676 33.2078 110.428 33.2078H110.43Z" fill="currentColor"></path>
+<path d="M93.7916 32.5361H85.6509L73.1713 17.0144L85.4718 1.67187H93.077L80.273 16.9248L93.7916 32.5361ZM71.6055 1.67187V32.5361H65.5215V1.67187H71.6055Z" fill="currentColor"></path>
+<path d="M59.0044 27.3032V32.5361H34.7148V1.67187H58.9594V6.90481H40.7988V14.4203H57.5792V19.6085H40.7988V27.3032H59.0044Z" fill="currentColor"></path>
+<path d="M28.7411 32.5361H20.7841L8.65001 17.4581H16.1548C18.1836 17.4581 19.6085 17.2235 20.5941 16.3296C21.5796 15.4358 22.1492 14.3841 22.1492 12.1761C22.1492 9.9682 21.4879 8.76929 20.5941 8.02264C19.7301 7.27813 18.1494 6.90481 15.8519 6.90481H7.08401V32.5361H1V1.67187H16.7456C20.7413 1.67187 23.6341 2.68945 25.4239 4.30007C27.2436 5.88083 28.2762 7.81785 28.2762 11.8817C28.2762 15.9456 26.5972 18.0682 25.4239 19.0368C23.9776 20.2314 21.8913 20.9439 18.7831 20.9908L28.7411 32.534V32.5361Z" fill="currentColor"></path>
+</symbol>
+<symbol fill="none" id="search" viewbox="0 0 32 32">
+<path d="M26.9997 15.3336C26.9997 8.8904 21.7768 3.6668 15.3336 3.66663C8.89033 3.66663 3.66666 8.8903 3.66666 15.3336C3.66683 21.7768 8.89043 26.9996 15.3336 26.9996C21.7767 26.9995 26.9995 21.7767 26.9997 15.3336ZM28.9997 15.3336C28.9995 22.8813 22.8813 28.9995 15.3336 28.9996C7.78587 28.9996 1.66683 22.8814 1.66666 15.3336C1.66666 7.78573 7.78576 1.66663 15.3336 1.66663C22.8814 1.6668 28.9997 7.78583 28.9997 15.3336Z" fill="currentColor"></path>
+<path d="M25.9596 25.9596C26.3501 25.5691 26.9832 25.5691 27.3737 25.9596L30.0407 28.6266C30.4309 29.0171 30.4311 29.6502 30.0407 30.0406C29.6503 30.4311 29.0172 30.4308 28.6266 30.0406L25.9596 27.3737C25.5691 26.9831 25.5691 26.3501 25.9596 25.9596Z" fill="currentColor"></path>
+</symbol>
+<symbol fill="none" id="menu" viewbox="0 0 32 32">
+<path d="M28 8.58337C28.4142 8.58337 28.75 8.91916 28.75 9.33337C28.75 9.74759 28.4142 10.0834 28 10.0834H4C3.58579 10.0834 3.25 9.74759 3.25 9.33337C3.25 8.91916 3.58579 8.58337 4 8.58337H28Z" fill="currentColor"></path>
+<path d="M28 15.25C28.4142 15.25 28.75 15.5858 28.75 16C28.75 16.4142 28.4142 16.75 28 16.75H4C3.58579 16.75 3.25 16.4142 3.25 16C3.25 15.5858 3.58579 15.25 4 15.25H28Z" fill="currentColor"></path>
+<path d="M28 21.9166C28.4142 21.9166 28.75 22.2524 28.75 22.6666C28.75 23.0808 28.4142 23.4166 28 23.4166H4C3.58579 23.4166 3.25 23.0808 3.25 22.6666C3.25 22.2524 3.58579 21.9166 4 21.9166H28Z" fill="currentColor"></path>
+</symbol>
+<symbol fill="none" id="arrow" viewbox="0 0 32 32">
+<path d="M16 29.3333C23.3638 29.3333 29.3333 23.3638 29.3333 16C29.3333 8.63616 23.3638 2.66663 16 2.66663C8.63621 2.66663 2.66667 8.63616 2.66667 16C2.66667 23.3638 8.63621 29.3333 16 29.3333Z" fill="currentColor"></path>
+<path d="M17.68 21.7066C17.4267 21.7066 17.1733 21.6133 16.9733 21.4133L12.2667 16.7066C11.88 16.32 11.88 15.68 12.2667 15.2933L16.9733 10.5866C17.36 10.2 18 10.2 18.3867 10.5866C18.7733 10.9733 18.7733 11.6133 18.3867 12L14.3867 16L18.3867 20C18.7733 20.3866 18.7733 21.0266 18.3867 21.4133C18.2 21.6133 17.9467 21.7066 17.68 21.7066Z" fill="var(--color-arrow)"></path>
+</symbol>
+<symbol fill="none" id="arrow-fill" viewbox="0 0 32 32">
+<path d="M16 29.3332C23.3638 29.3332 29.3333 23.3636 29.3333 15.9998C29.3333 8.63604 23.3638 2.6665 16 2.6665C8.63616 2.6665 2.66663 8.63604 2.66663 15.9998C2.66663 23.3636 8.63616 29.3332 16 29.3332Z" fill="currentColor"></path>
+<path d="M22.3308 9.3335H15.8908C15.3441 9.3335 14.8908 9.78683 14.8908 10.3335C14.8908 10.8802 15.3441 11.3335 15.8908 11.3335H19.9174L9.62411 21.6268C9.23744 22.0135 9.23744 22.6535 9.62411 23.0402C9.82411 23.2402 10.0774 23.3335 10.3308 23.3335C10.5841 23.3335 10.8374 23.2402 11.0374 23.0402L21.3308 12.7468V16.7735C21.3308 17.3202 21.7841 17.7735 22.3308 17.7735C22.8774 17.7735 23.3308 17.3202 23.3308 16.7735V10.3335C23.3308 9.78683 22.8774 9.3335 22.3308 9.3335Z" fill="var(--color-arrow)"></path>
+</symbol>
+<symbol fill="none" id="arrow-export" viewbox="0 0 32 32">
+<path d="M16 2.66699C23.3638 2.667 29.333 8.63621 29.333 16C29.333 23.3638 23.3638 29.333 16 29.333C8.63622 29.333 2.66701 23.3638 2.66699 16C2.66699 8.6362 8.6362 2.66699 16 2.66699ZM15.8906 9.33301C15.3441 9.33307 14.8908 9.78654 14.8906 10.333C14.8906 10.8796 15.344 11.3329 15.8906 11.333H19.917L9.62402 21.627C9.23751 22.0136 9.23743 22.6534 9.62402 23.04C9.82402 23.24 10.0777 23.333 10.3311 23.333C10.5842 23.3329 10.8372 23.2399 11.0371 23.04L21.3311 12.7471V16.7734C21.3311 17.3201 21.7844 17.7734 22.3311 17.7734C22.8776 17.7733 23.331 17.32 23.3311 16.7734V10.333C23.3309 9.78661 22.8775 9.33318 22.3311 9.33301H15.8906Z" fill="currentColor"></path>
+</symbol>
+<symbol fill="none" id="dropdown" viewbox="0 0 24 24">
+<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="white"></path>
+<path d="M7.7251 10.8725C7.7251 11.0625 7.7951 11.2525 7.9451 11.4025L11.4751 14.9325C11.7651 15.2225 12.2451 15.2225 12.5351 14.9325L16.0651 11.4025C16.3551 11.1125 16.3551 10.6325 16.0651 10.3425C15.7751 10.0525 15.2951 10.0525 15.0051 10.3425L12.0051 13.3425L9.0051 10.3425C8.7151 10.0525 8.2351 10.0525 7.9451 10.3425C7.7951 10.4825 7.7251 10.6725 7.7251 10.8725Z" fill="black"></path>
+</symbol>
+<symbol fill="none" id="menu-dropdown" viewbox="0 0 16 16">
+<path d="M4 7.23462C4 7.04789 4.06879 6.86117 4.21621 6.71375C4.50121 6.42875 4.97294 6.42875 5.25794 6.71375L8.20623 9.66204L11.1545 6.71375C11.4395 6.42875 11.9112 6.42875 12.1962 6.71375C12.4813 6.99875 12.4813 7.47048 12.1962 7.75548L8.72709 11.2246C8.44209 11.5096 7.97037 11.5096 7.68536 11.2246L4.21621 7.75548C4.06879 7.60807 4 7.42134 4 7.23462Z" fill="currentColor"></path>
+</symbol>
+<symbol fill="none" id="close-menu" viewbox="0 0 32 32">
+<path d="M25.9484 24.7504C26.2789 25.081 26.2789 25.6169 25.9484 25.9474C25.6179 26.278 25.082 26.278 24.7514 25.9474L5.59947 6.79549C5.26893 6.46495 5.26893 5.92903 5.59947 5.59849C5.93001 5.26795 6.46592 5.26795 6.79647 5.59849L25.9484 24.7504Z" fill="currentColor"></path>
+<path d="M6.79713 25.9475C6.46659 26.278 5.93068 26.278 5.60014 25.9475C5.2696 25.6169 5.2696 25.081 5.60014 24.7505L24.7521 5.59852C25.0826 5.26798 25.6185 5.26798 25.9491 5.59852C26.2796 5.92906 26.2796 6.46497 25.9491 6.79551L6.79713 25.9475Z" fill="currentColor"></path>
+</symbol>
+<symbol fill="none" id="check" viewbox="0 0 13 10">
+<path d="M0.71875 3.32013L4.94952 7.69513L11.7188 0.695129" stroke="currentColor" stroke-width="2"></path>
+</symbol>
 </svg>
-
 <div class="wrapper">
-
 <header class="header">
 <div class="container">
 <div class="header__row">
 <div class="header__logo">
-<a href="https://www.reksoft.com">
+<a>
 <svg class="icon icon_logo" style="width: 22.5rem; height: 3.4rem;" viewbox="0 0 225 34">
 <use xlink:href="#logo"></use>
 </svg> </a>
@@ -112,41 +329,41 @@
 <div class="header__navigation">
 <ul class="header__menu">
 <li>
-<a data-dropdown-menu-key="0" href="https://www.reksoft.com/industries/">
+<a data-dropdown-menu-key="0">
 <span>Индустрии</span>
 <svg class="icon icon_menu-dropdown" style="width: 1.6rem; height: 1.6rem;" viewbox="0 0 16 16">
 <use xlink:href="#menu-dropdown"></use>
 </svg> </a>
 </li>
 <li>
-<a data-dropdown-menu-key="1" href="https://www.reksoft.com/services/">
+<a data-dropdown-menu-key="1">
 <span>Услуги</span>
 <svg class="icon icon_menu-dropdown" style="width: 1.6rem; height: 1.6rem;" viewbox="0 0 16 16">
 <use xlink:href="#menu-dropdown"></use>
 </svg> </a>
 </li>
 <li>
-<a href="https://www.reksoft.com/solutions/">
+<a>
 <span>Решения</span>
 </a>
 </li>
 <li>
-<a href="https://www.reksoft.com/case-studies/">
+<a>
 <span>Кейсы</span>
 </a>
 </li>
 <li>
-<a href="https://www.reksoft.com/news/">
+<a>
 <span>Публикации</span>
 </a>
 </li>
 <li>
-<a href="https://career.reksoft.com/" rel="nofollow">
+<a rel="nofollow">
 <span>Карьера</span>
 </a>
 </li>
 </ul>
-<a class="header__language" href="https://www.reksoft.com/en/">
+<a class="header__language">
                             ENG                        </a>
 </div>
 <div class="header__controls">
@@ -184,7 +401,7 @@
 <div class="navigation__list" data-simplebar="">
 <div class="navigation__item" data-navigation-box="" style="--delay: 1;">
 <div class="navigation__fade-in">
-<a class="navigation__link" href="https://www.reksoft.com/about/">
+<a class="navigation__link">
 <span>О нас</span>
 </a>
 </div>
@@ -212,41 +429,41 @@
 <div class="navigation__sub-list" data-simplebar-nav="">
 <ul>
 <li style="--delay: 1">
-<a href="https://www.reksoft.com/industries/">Все индустрии</a>
+<a>Все индустрии</a>
 </li>
 <li style="--delay: 2">
-<a href="https://www.reksoft.com/industries/agribusiness/">Центр компетенций в АПК</a>
+<a>Центр компетенций в АПК</a>
 </li>
 <li style="--delay: 3">
-<a href="https://www.reksoft.com/industries/metals-and-mining/">Горная добыча и металлургия</a>
+<a>Горная добыча и металлургия</a>
 </li>
 <li style="--delay: 4">
-<a href="https://www.reksoft.com/industries/government-and-social-initiatives/">Государственные и социальные инициативы</a>
+<a>Государственные и социальные инициативы</a>
 </li>
 <li style="--delay: 5">
-<a href="https://www.reksoft.com/industries/oil-and-gas/">Нефть и газ</a>
+<a>Нефть и газ</a>
 </li>
 <li style="--delay: 6">
-<a href="https://www.reksoft.com/industries/retail/">Оптовая и розничная торговля</a>
+<a>Оптовая и розничная торговля</a>
 </li>
 <li style="--delay: 7">
-<a href="https://www.reksoft.com/industries/insurance/">Страхование</a>
+<a>Страхование</a>
 </li>
 <li style="--delay: 8">
-<a href="https://www.reksoft.com/industries/finance/">Банки и финансы</a>
+<a>Банки и финансы</a>
 </li>
 <li style="--delay: 9">
-<a href="https://www.reksoft.com/industries/transport-and-logistics/">Транспорт и логистика</a>
+<a>Транспорт и логистика</a>
 </li>
 <li style="--delay: 10">
-<a href="https://www.reksoft.com/industries/energy/">Энергетика</a>
+<a>Энергетика</a>
 </li>
 </ul>
 </div>
 <div class="dropdown-news">
 <div class="dropdown-news__title" style="--delay: 10">Последние новости</div>
 <div class="dropdown-news__list">
-<a class="dropdown-news__item" href="https://www.reksoft.com/news/pulkovo-i-reksoft-zavershili-proekt-po-importozameshheniyu-sistemy-obrabotki-bagazha/" style="--delay: 2">
+<a class="dropdown-news__item" style="--delay: 2">
 <div class="dropdown-news__head">
 <span>[01]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -254,7 +471,7 @@
 </svg> </div>
 <div>Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</div>
 </a>
-<a class="dropdown-news__item" href="https://www.reksoft.com/news/nornikel-i-reksoft-vnedrili-sistemu-obnaruzheniya-rudozasoryayushchih-tel/" style="--delay: 3">
+<a class="dropdown-news__item" style="--delay: 3">
 <div class="dropdown-news__head">
 <span>[02]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -283,41 +500,41 @@
 <div class="navigation__sub-list" data-simplebar-nav="">
 <ul>
 <li style="--delay: 1">
-<a href="https://www.reksoft.com/services/">Все услуги</a>
+<a>Все услуги</a>
 </li>
 <li style="--delay: 2">
-<a href="https://www.reksoft.com/services/ai-first-transformation/">Искусственный интеллект</a>
+<a>Искусственный интеллект</a>
 </li>
 <li style="--delay: 3">
-<a href="https://www.reksoft.com/services/reksoft-consulting/">Консалтинг</a>
+<a>Консалтинг</a>
 </li>
 <li style="--delay: 4">
-<a href="https://www.reksoft.com/services/business-applications/">Бизнес-приложения</a>
+<a>Бизнес-приложения</a>
 </li>
 <li style="--delay: 5">
-<a href="https://www.reksoft.com/services/industrial-automation/">Промышленная автоматизация</a>
+<a>Промышленная автоматизация</a>
 </li>
 <li style="--delay: 6">
-<a href="https://www.reksoft.com/services/mes/">Производственные системы (MES)</a>
+<a>Производственные системы (MES)</a>
 </li>
 <li style="--delay: 7">
-<a href="https://www.reksoft.com/services/data-analytics/">Обработка данных и сквозная аналитика</a>
+<a>Обработка данных и сквозная аналитика</a>
 </li>
 <li style="--delay: 8">
-<a href="https://www.reksoft.com/services/digital/">Заказная разработка</a>
+<a>Заказная разработка</a>
 </li>
 <li style="--delay: 9">
-<a href="https://www.reksoft.com/services/information-security/">Информационная безопасность</a>
+<a>Информационная безопасность</a>
 </li>
 <li style="--delay: 10">
-<a href="https://www.reksoft.com/services/it-infrastructure/">ИТ-инфраструктура</a>
+<a>ИТ-инфраструктура</a>
 </li>
 </ul>
 </div>
 <div class="dropdown-news">
 <div class="dropdown-news__title" style="--delay: 10">Последние новости</div>
 <div class="dropdown-news__list">
-<a class="dropdown-news__item" href="https://www.reksoft.com/news/reksoft-i-vedomosti-predstavlyayut-sovmestnyj-proekt-glavnye-dejstvuyushhie-licza-rossijskogo-rynka-ii/" style="--delay: 2">
+<a class="dropdown-news__item" style="--delay: 2">
 <div class="dropdown-news__head">
 <span>[01]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -325,7 +542,7 @@
 </svg> </div>
 <div>Рексофт и Ведомости представляют совместный проект «Главные действующие лица российского рынка ИИ»</div>
 </a>
-<a class="dropdown-news__item" href="https://www.reksoft.com/news/compensation-and-benefits-system-based-on-1c/" style="--delay: 3">
+<a class="dropdown-news__item" style="--delay: 3">
 <div class="dropdown-news__head">
 <span>[02]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -339,7 +556,7 @@
 </div>
 <div class="navigation__item" data-navigation-box="" style="--delay: 4;">
 <div class="navigation__fade-in">
-<a class="navigation__link" href="https://www.reksoft.com/solutions/">
+<a class="navigation__link">
 <span>Решения</span>
 </a>
 </div>
@@ -352,7 +569,7 @@
 </div>
 <div class="navigation__item" data-navigation-box="" style="--delay: 5;">
 <div class="navigation__fade-in">
-<a class="navigation__link" href="https://www.reksoft.com/case-studies/">
+<a class="navigation__link">
 <span>Кейсы</span>
 </a>
 </div>
@@ -380,17 +597,17 @@
 <div class="navigation__sub-list" data-simplebar-nav="">
 <ul>
 <li style="--delay: 1">
-<a href="https://www.reksoft.com/news/">Новости</a>
+<a>Новости</a>
 </li>
 <li style="--delay: 2">
-<a href="https://www.reksoft.com/analytics/">Аналитика</a>
+<a>Аналитика</a>
 </li>
 </ul>
 </div>
 <div class="dropdown-news">
 <div class="dropdown-news__title" style="--delay: 2">Последние новости</div>
 <div class="dropdown-news__list">
-<a class="dropdown-news__item" href="https://www.reksoft.com/news/reksoft-i-vedomosti-predstavlyayut-sovmestnyj-proekt-glavnye-dejstvuyushhie-licza-rossijskogo-rynka-ii/" style="--delay: 2">
+<a class="dropdown-news__item" style="--delay: 2">
 <div class="dropdown-news__head">
 <span>[01]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -398,7 +615,7 @@
 </svg> </div>
 <div>Рексофт и Ведомости представляют совместный проект «Главные действующие лица российского рынка ИИ»</div>
 </a>
-<a class="dropdown-news__item" href="https://www.reksoft.com/news/pulkovo-i-reksoft-zavershili-proekt-po-importozameshheniyu-sistemy-obrabotki-bagazha/" style="--delay: 3">
+<a class="dropdown-news__item" style="--delay: 3">
 <div class="dropdown-news__head">
 <span>[02]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -412,7 +629,7 @@
 </div>
 <div class="navigation__item" data-navigation-box="" style="--delay: 7;">
 <div class="navigation__fade-in">
-<a class="navigation__link" href="https://www.reksoft.com/contacts/">
+<a class="navigation__link">
 <span>Контакты</span>
 </a>
 </div>
@@ -425,10 +642,10 @@
 </div>
 </div>
 <div class="navigation__aside" style="--delay: 8;">
-<a class="button button_secondary" href="https://career.reksoft.com/" rel="nofollow">
+<a class="button button_secondary" rel="nofollow">
 <span>Карьера</span>
 </a>
-<a class="button button_primary" data-modal="" href="#modal-feedback">
+<a class="button button_primary" data-modal="">
 <span>Связаться с нами</span>
 </a>
 </div>
@@ -469,7 +686,7 @@
 <div class="dropdown-news">
 <div class="dropdown-news__title" data-dropdown-menu-in="" style="--delay: 1;">Последние новости</div>
 <div class="dropdown-news__list">
-<a class="dropdown-news__item" data-dropdown-menu-in="" href="https://www.reksoft.com/news/pulkovo-i-reksoft-zavershili-proekt-po-importozameshheniyu-sistemy-obrabotki-bagazha/" style="--delay: 2;">
+<a class="dropdown-news__item" data-dropdown-menu-in="" style="--delay: 2;">
 <div class="dropdown-news__head"><span>[01]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
@@ -477,7 +694,7 @@
 <div>Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</div>
 </a>
 <hr data-dropdown-menu-in="" style="--delay: 2;"/>
-<a class="dropdown-news__item" data-dropdown-menu-in="" href="https://www.reksoft.com/news/nornikel-i-reksoft-vnedrili-sistemu-obnaruzheniya-rudozasoryayushchih-tel/" style="--delay: 3;">
+<a class="dropdown-news__item" data-dropdown-menu-in="" style="--delay: 3;">
 <div class="dropdown-news__head"><span>[02]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
@@ -488,31 +705,31 @@
 </div>
 <ul>
 <li data-dropdown-menu-in="" style="--delay: 1;">
-<a href="https://www.reksoft.com/industries/agribusiness/">Центр компетенций в АПК</a>
+<a>Центр компетенций в АПК</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 2;">
-<a href="https://www.reksoft.com/industries/metals-and-mining/">Горная добыча и металлургия</a>
+<a>Горная добыча и металлургия</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 3;">
-<a href="https://www.reksoft.com/industries/government-and-social-initiatives/">Государственные и социальные инициативы</a>
+<a>Государственные и социальные инициативы</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 4;">
-<a href="https://www.reksoft.com/industries/oil-and-gas/">Нефть и газ</a>
+<a>Нефть и газ</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 5;">
-<a href="https://www.reksoft.com/industries/retail/">Оптовая и розничная торговля</a>
+<a>Оптовая и розничная торговля</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 6;">
-<a href="https://www.reksoft.com/industries/insurance/">Страхование</a>
+<a>Страхование</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 7;">
-<a href="https://www.reksoft.com/industries/finance/">Банки и финансы</a>
+<a>Банки и финансы</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 8;">
-<a href="https://www.reksoft.com/industries/transport-and-logistics/">Транспорт и логистика</a>
+<a>Транспорт и логистика</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 9;">
-<a href="https://www.reksoft.com/industries/energy/">Энергетика</a>
+<a>Энергетика</a>
 </li>
 </ul>
 </div>
@@ -520,7 +737,7 @@
 <div class="dropdown-news">
 <div class="dropdown-news__title" data-dropdown-menu-in="" style="--delay: 1;">Последние новости</div>
 <div class="dropdown-news__list">
-<a class="dropdown-news__item" data-dropdown-menu-in="" href="https://www.reksoft.com/news/reksoft-i-vedomosti-predstavlyayut-sovmestnyj-proekt-glavnye-dejstvuyushhie-licza-rossijskogo-rynka-ii/" style="--delay: 2;">
+<a class="dropdown-news__item" data-dropdown-menu-in="" style="--delay: 2;">
 <div class="dropdown-news__head"><span>[01]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
@@ -528,7 +745,7 @@
 <div>Рексофт и Ведомости представляют совместный проект «Главные действующие лица российского рынка ИИ»</div>
 </a>
 <hr data-dropdown-menu-in="" style="--delay: 2;"/>
-<a class="dropdown-news__item" data-dropdown-menu-in="" href="https://www.reksoft.com/news/reksoft-usilivaet-praktiku-1s/" style="--delay: 3;">
+<a class="dropdown-news__item" data-dropdown-menu-in="" style="--delay: 3;">
 <div class="dropdown-news__head"><span>[02]</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
@@ -539,157 +756,73 @@
 </div>
 <ul>
 <li data-dropdown-menu-in="" style="--delay: 1;">
-<a href="https://www.reksoft.com/services/ai-first-transformation/">Искусственный интеллект</a>
+<a>Искусственный интеллект</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 2;">
-<a href="https://www.reksoft.com/services/reksoft-consulting/">Консалтинг</a>
+<a>Консалтинг</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 3;">
-<a href="https://www.reksoft.com/services/business-applications/">Бизнес-приложения</a>
+<a>Бизнес-приложения</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 4;">
-<a href="https://www.reksoft.com/services/industrial-automation/">Промышленная автоматизация</a>
+<a>Промышленная автоматизация</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 5;">
-<a href="https://www.reksoft.com/services/mes/">Производственные системы (MES)</a>
+<a>Производственные системы (MES)</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 6;">
-<a href="https://www.reksoft.com/services/data-analytics/">Обработка данных и сквозная аналитика</a>
+<a>Обработка данных и сквозная аналитика</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 7;">
-<a href="https://www.reksoft.com/services/digital/">Заказная разработка</a>
+<a>Заказная разработка</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 8;">
-<a href="https://www.reksoft.com/services/information-security/">Информационная безопасность</a>
+<a>Информационная безопасность</a>
 </li>
 <li data-dropdown-menu-in="" style="--delay: 9;">
-<a href="https://www.reksoft.com/services/it-infrastructure/">ИТ-инфраструктура</a>
+<a>ИТ-инфраструктура</a>
 </li>
 </ul>
 </div>
 </div>
 </div>
 <main class="main">
-<section class="section section_visible section_hero">
-<div class="hero">
-<div class="hero__background">
-<div>
-<div class="swiper" data-slider-hero-images="data-slider-hero-images">
-<div class="swiper-wrapper">
-<div class="swiper-slide">
-<picture>
-<source media="(max-width: 640px)" srcset="assets/img/360_3.jpg"/>
-<source media="(max-width: 990px) and (min-width: 641px)" srcset="assets/img/360_3.jpg"/>
-<img alt="" data-scale-image="data-scale-image" loading="lazy" src="assets/img/1920_3-scaled.jpg"/>
-</picture>
-</div>
-<div class="swiper-slide">
-<picture>
-<source media="(max-width: 640px)" srcset="assets/img/360_5.jpg"/>
-<source media="(max-width: 990px) and (min-width: 641px)" srcset="assets/img/360_5.jpg"/>
-<img alt="" data-scale-image="data-scale-image" loading="lazy" src="assets/img/1920_5-scaled.jpg"/>
-</picture>
-</div>
-<div class="swiper-slide">
-<picture>
-<source media="(max-width: 640px)" srcset="assets/img/360_4.jpg"/>
-<source media="(max-width: 990px) and (min-width: 641px)" srcset="assets/img/360_4.jpg"/>
-<img alt="" data-scale-image="data-scale-image" loading="lazy" src="assets/img/1920_4-scaled.jpg"/>
-</picture>
-</div>
-<div class="swiper-slide">
-<picture>
-<source media="(max-width: 640px)" srcset="assets/img/360_2.jpg"/>
-<source media="(max-width: 990px) and (min-width: 641px)" srcset="assets/img/360_2.jpg"/>
-<img alt="" data-scale-image="data-scale-image" loading="lazy" src="assets/img/1920_2-scaled.jpg"/>
-</picture>
-</div>
-<div class="swiper-slide">
-<picture>
-<source media="(max-width: 640px)" srcset="assets/img/360_1.jpg"/>
-<source media="(max-width: 990px) and (min-width: 641px)" srcset="assets/img/360_1.jpg"/>
-<img alt="" data-scale-image="data-scale-image" loading="lazy" src="assets/img/1920_1-scaled.jpg"/>
-</picture>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="hero__content" data-scale-trigger="data-scale-trigger">
-<div class="container hero__container">
-<h1 class="hero__title" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 0;">
-                        Цифровая трансформация — от концепции до реализации                    </h1>
-<div class="hero__description">
-<div class="hero__text" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
-                            Создаем и трансформируем сложные системы и добиваемся устойчивых бизнес-результатов от внедрения технологий                        </div>
-<div class="hero__slider" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
-<div class="swiper" data-slider-hero="data-slider-hero">
-<div class="swiper-wrapper">
-<a class="swiper-slide" href="https://www.reksoft.com/analytics/obzor-b2b-it-rynka-rossii-i-prognoz-ego-razvitiya/" target="_blank">
-<div class="hero__slider-slide">
-<div class="hero__slider-label">Исследование</div>
-<div class="hero__slider-text">Обзор B2B ИТ-рынка России и прогноз его развития</div>
-</div>
-</a>
-<a class="swiper-slide" href="https://www.reksoft.com/analytics/riski-i-bezopasnost-ii-agentov-v-1c/" target="_blank">
-<div class="hero__slider-slide">
-<div class="hero__slider-label">Статья</div>
-<div class="hero__slider-text">ИИ-агенты в 1С: риски безопасности, контроль и экономика</div>
-</div>
-</a>
-<a class="swiper-slide" href="https://www.reksoft.com/news/reksoft-predstavil-platformu-ai-code-insight-dlya-masshtabirovaniya-ii-v-korporativnoj-razrabotke/" target="_blank">
-<div class="hero__slider-slide">
-<div class="hero__slider-label">Новости</div>
-<div class="hero__slider-text">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</div>
-</div>
-</a>
-<a class="swiper-slide" href="https://www.reksoft.com/news/pulkovo-i-reksoft-zavershili-proekt-po-importozameshheniyu-sistemy-obrabotki-bagazha/" target="_blank">
-<div class="hero__slider-slide">
-<div class="hero__slider-label">Новости</div>
-<div class="hero__slider-text">Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</div>
-</div>
-</a>
-<a class="swiper-slide" href="https://www.career.reksoft.com/news/reksoft-employer-rankings-2026-by-forbes/" rel="nofollow" target="_blank">
-<div class="hero__slider-slide">
-<div class="hero__slider-label">Достижения</div>
-<div class="hero__slider-text">Рексофт в списке лучших работодателей России по версии Forbes</div>
-</div>
-</a>
-</div>
-<div class="swiper-button-prev">
-<svg class="icon icon_arrow" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow"></use>
-</svg> </div>
-<div class="swiper-button-next">
-<svg class="icon icon_arrow" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow"></use>
-</svg> </div>
-<div class="swiper-current-total"><span>1</span> — 5</div>
-<div class="swiper-pagination"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<section class="fs"><div class="fs__top"><h1 class="fs__h1" title="Клик — версия с пятью карточками">Цифровая трансформация —<br/>от концепции до реализации</h1><p class="fs__lead">Создаем и трансформируем сложные системы и добиваемся устойчивых бизнес-результатов от внедрения технологий</p><div class="fs__tasks"><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.4502 2H7.4502C5.2402 2 3.4502 3.79 3.4502 6V13.25C3.4502 13.8 3.9002 14.25 4.4502 14.25H19.4502C20.0002 14.25 20.4502 13.8 20.4502 13.25V6C20.4502 3.79 18.6602 2 16.4502 2ZM7.4502 12.75H6.4502C6.0402 12.75 5.7002 12.41 5.7002 12C5.7002 11.59 6.0402 11.25 6.4502 11.25H7.4502C7.8602 11.25 8.2002 11.59 8.2002 12C8.2002 12.41 7.8602 12.75 7.4502 12.75ZM7.4502 10.25H6.4502C6.0402 10.25 5.7002 9.91 5.7002 9.5C5.7002 9.09 6.0402 8.75 6.4502 8.75H7.4502C7.8602 8.75 8.2002 9.09 8.2002 9.5C8.2002 9.91 7.8602 10.25 7.4502 10.25ZM7.4502 7.75H6.4502C6.0402 7.75 5.7002 7.41 5.7002 7C5.7002 6.59 6.0402 6.25 6.4502 6.25H7.4502C7.8602 6.25 8.2002 6.59 8.2002 7C8.2002 7.41 7.8602 7.75 7.4502 7.75Z" fill="black"></path>
+<path d="M3.4502 16.75V18C3.4502 20.21 5.2402 22 7.4502 22H16.4502C18.6602 22 20.4502 20.21 20.4502 18V16.75C20.4502 16.2 20.0002 15.75 19.4502 15.75H4.4502C3.9002 15.75 3.4502 16.2 3.4502 16.75ZM17.1602 19.46C16.9702 19.64 16.7102 19.75 16.4502 19.75C16.1902 19.75 15.9302 19.64 15.7402 19.46C15.5602 19.27 15.4502 19.01 15.4502 18.75C15.4502 18.49 15.5602 18.23 15.7402 18.04C16.1102 17.67 16.7802 17.67 17.1602 18.04C17.3402 18.23 17.4502 18.49 17.4502 18.75C17.4502 19.01 17.3402 19.27 17.1602 19.46Z" fill="black"></path>
+</svg><span>Внедрение ИИ в процессы компании</span></a><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM7.63 18.15C7.63 18.56 7.29 18.9 6.88 18.9C6.47 18.9 6.13 18.56 6.13 18.15V16.08C6.13 15.67 6.47 15.33 6.88 15.33C7.29 15.33 7.63 15.67 7.63 16.08V18.15ZM12.75 18.15C12.75 18.56 12.41 18.9 12 18.9C11.59 18.9 11.25 18.56 11.25 18.15V14C11.25 13.59 11.59 13.25 12 13.25C12.41 13.25 12.75 13.59 12.75 14V18.15ZM17.87 18.15C17.87 18.56 17.53 18.9 17.12 18.9C16.71 18.9 16.37 18.56 16.37 18.15V11.93C16.37 11.52 16.71 11.18 17.12 11.18C17.53 11.18 17.87 11.52 17.87 11.93V18.15ZM17.87 8.77C17.87 9.18 17.53 9.52 17.12 9.52C16.71 9.52 16.37 9.18 16.37 8.77V7.8C13.82 10.42 10.63 12.27 7.06 13.16C7 13.18 6.94 13.18 6.88 13.18C6.54 13.18 6.24 12.95 6.15 12.61C6.05 12.21 6.29 11.8 6.7 11.7C10.07 10.86 13.07 9.09 15.45 6.59H14.2C13.79 6.59 13.45 6.25 13.45 5.84C13.45 5.43 13.79 5.09 14.2 5.09H17.13C17.17 5.09 17.2 5.11 17.24 5.11C17.29 5.12 17.34 5.12 17.39 5.14C17.44 5.16 17.48 5.19 17.53 5.22C17.56 5.24 17.59 5.25 17.62 5.27C17.63 5.28 17.63 5.29 17.64 5.29C17.68 5.33 17.71 5.37 17.74 5.41C17.77 5.45 17.8 5.48 17.81 5.52C17.83 5.56 17.83 5.6 17.84 5.65C17.85 5.7 17.87 5.75 17.87 5.81C17.87 5.82 17.88 5.83 17.88 5.84V8.77H17.87Z" fill="black"></path>
+</svg><span>Повышение эффективности производства</span></a><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 1.96997H8C4 1.96997 2 3.96997 2 7.96997V12.97C2 17.97 4 18.97 8 18.97H8.5C8.78 18.97 9.14 19.15 9.3 19.37L10.8 21.37C11.46 22.25 12.54 22.25 13.2 21.37L14.7 19.37C14.89 19.12 15.19 18.97 15.5 18.97H16C20 18.97 22 16.97 22 12.97V7.96997C22 3.96997 20 1.96997 16 1.96997ZM8.53 12.17C8.82 12.46 8.82 12.94 8.53 13.23C8.38 13.38 8.19 13.45 8 13.45C7.81 13.45 7.62 13.38 7.47 13.23L5.47 11.23C5.18 10.94 5.18 10.46 5.47 10.17L7.47 8.16997C7.76 7.87997 8.24 7.87997 8.53 8.16997C8.82 8.45997 8.82 8.93997 8.53 9.22997L7.06 10.7L8.53 12.17ZM13.69 8.65997L11.69 13.33C11.57 13.61 11.29 13.78 11 13.78C10.9 13.78 10.8 13.76 10.7 13.72C10.32 13.56 10.14 13.12 10.31 12.73L12.31 8.05997C12.47 7.67997 12.91 7.49997 13.3 7.66997C13.68 7.83997 13.85 8.27997 13.69 8.65997ZM18.53 11.23L16.53 13.23C16.38 13.38 16.19 13.45 16 13.45C15.81 13.45 15.62 13.38 15.47 13.23C15.18 12.94 15.18 12.46 15.47 12.17L16.94 10.7L15.47 9.22997C15.18 8.93997 15.18 8.45997 15.47 8.16997C15.76 7.87997 16.24 7.87997 16.53 8.16997L18.53 10.17C18.82 10.46 18.82 10.94 18.53 11.23Z" fill="black"></path>
+</svg><span>Эффективные коммуникации с клиентами и сотрудниками</span></a><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.67 2H16.77C14.59 2 13.44 3.15 13.44 5.33V7.23C13.44 9.41 14.59 10.56 16.77 10.56H18.67C20.85 10.56 22 9.41 22 7.23V5.33C22 3.15 20.85 2 18.67 2Z" fill="black"></path>
+<path d="M7.24 13.43H5.34C3.15 13.43 2 14.58 2 16.76V18.66C2 20.85 3.15 22 5.33 22H7.23C9.41 22 10.56 20.85 10.56 18.67V16.77C10.57 14.58 9.42 13.43 7.24 13.43Z" fill="black"></path>
+<path d="M6.29 10.58C8.6593 10.58 10.58 8.6593 10.58 6.29C10.58 3.9207 8.6593 2 6.29 2C3.9207 2 2 3.9207 2 6.29C2 8.6593 3.9207 10.58 6.29 10.58Z" fill="black"></path>
+<path d="M17.71 22C20.0793 22 22 20.0793 22 17.71C22 15.3407 20.0793 13.42 17.71 13.42C15.3407 13.42 13.42 15.3407 13.42 17.71C13.42 20.0793 15.3407 22 17.71 22Z" fill="black"></path>
+</svg><span>Все<br/>бизнес-задачи</span></a></div><div class="fs__nav"><span class="fs__cnt">1 — 5</span><div class="fs__arrows"><button aria-label="Назад" data-prev="" type="button"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="black"></path>
+<path d="M13.2599 16.28C13.0699 16.28 12.8799 16.21 12.7299 16.06L9.19992 12.53C8.90992 12.24 8.90992 11.76 9.19992 11.47L12.7299 7.94003C13.0199 7.65003 13.4999 7.65003 13.7899 7.94003C14.0799 8.23003 14.0799 8.71003 13.7899 9.00003L10.7899 12L13.7899 15C14.0799 15.29 14.0799 15.77 13.7899 16.06C13.6499 16.21 13.4599 16.28 13.2599 16.28Z" fill="white"></path>
+</svg></button><button aria-label="Вперёд" data-next="" type="button"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="black"></path>
+<path d="M10.7397 16.28C10.5497 16.28 10.3597 16.21 10.2097 16.06C9.91969 15.77 9.91969 15.29 10.2097 15L13.2097 12L10.2097 9.00003C9.91969 8.71003 9.91969 8.23003 10.2097 7.94003C10.4997 7.65003 10.9797 7.65003 11.2697 7.94003L14.7997 11.47C15.0897 11.76 15.0897 12.24 14.7997 12.53L11.2697 16.06C11.1197 16.21 10.9297 16.28 10.7397 16.28Z" fill="white"></path>
+</svg></button></div></div></div><div class="fs__view"><div class="fs__track"><div class="fs__slide"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/speaker-man.jpg"/><span class="chip chip--red">Deep Dive</span></div><p class="cd__date">21.04.2026</p><p class="cd__t">«Через 10 лет роботы станут частью городской среды, и это уже вопрос национальной безопасности»</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/card.jpg"/><span class="chip">Исследования</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Обзор B2B ИТ-рынка России и прогноз его развития</p></a></div><div class="fs__slide"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cw"><div class="cw__txt"><span class="chip chip--red">Deep Dive</span><p class="cw__q">«Наша главная задача — оставаться в целях, не теряя из виду ни людей, ни цифры»</p><p class="cw__who">Дарья Дёмина</p><p class="cw__date">22.09.2026</p><svg aria-hidden="true" class="cw__quo" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H14V14H0V0Z" fill="#CF0522"></path><path d="M16.25 0H30.25V14H16.25V0Z" fill="#CF0522"></path><path d="M30.25 14L22.5 23.5V14H30.25Z" fill="#CF0522"></path><path d="M14 14L6.25 23.5V14H14Z" fill="#CF0522"></path></svg></div><div class="cw__ph"><img alt="" src="assets/img/fs/speaker-woman.webp" style="left:0;bottom:0;width:100%"/></div></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a></div><div class="fs__slide"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cw"><div class="cw__txt"><span class="chip">Статьи</span><p class="cw__q">Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</p><p class="cw__date">22.09.2026</p></div><div class="cw__ph"><img alt="" class="cover" src="assets/img/fs/city.jpg"/></div></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a></div><div class="fs__slide"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a><a class="cf"><span class="chip">Исследования</span><p class="cf__t">Обзор B2B ИТ-рынка России и прогноз его развития</p><span class="cf__btn">Скачать исследование</span><p class="cf__date">03.12.2026</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/city.jpg"/><span class="chip">Новости</span></div><p class="cd__date">09.11.2026</p><p class="cd__t">Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</p></a></div><div class="fs__slide"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a><a class="cf cf--red"><span class="chip chip--white">Исследования</span><p class="cf__t">Обзор B2B ИТ-рынка России и прогноз его развития</p><span class="cf__btn">Скачать исследование</span><p class="cf__date">03.12.2026</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/city.jpg"/><span class="chip">Новости</span></div><p class="cd__date">09.11.2026</p><p class="cd__t">Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</p></a></div></div></div><div class="fs__five"><div class="fs__five-track"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/speaker-man.jpg"/><span class="chip chip--red">Deep Dive</span></div><p class="cd__date">21.04.2026</p><p class="cd__t">«Через 10 лет роботы станут частью городской среды, и это уже вопрос национальной безопасности»</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/card.jpg"/><span class="chip">Исследования</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Обзор B2B ИТ-рынка России и прогноз его развития</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/city.jpg"/><span class="chip">Новости</span></div><p class="cd__date">09.11.2026</p><p class="cd__t">Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/speaker-woman-sq.jpg"/><span class="chip chip--red">Deep Dive</span></div><p class="cd__date">22.09.2026</p><p class="cd__t">«Наша главная задача — оставаться в целях, не теряя из виду ни людей, ни цифры»</p></a></div></div><div class="fs__m"><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/manipulator.jpg" style="object-position:50% 50%"/><span class="chip">Главное</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Рексофт представил платформу AI Code Insight для масштабирования ИИ в корпоративной разработке</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/chart.jpg"/><span class="chip">Горная добыча</span></div><p class="cd__date">18.11.2026</p><p class="cd__t">«Норникель» и Рексофт завершили R&amp;D-проект по развертыванию корпоративного хранилища данных</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/speaker-man.jpg"/><span class="chip chip--red">Deep Dive</span></div><p class="cd__date">21.04.2026</p><p class="cd__t">«Через 10 лет роботы станут частью городской среды, и это уже вопрос национальной безопасности»</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/card.jpg"/><span class="chip">Исследования</span></div><p class="cd__date">03.12.2026</p><p class="cd__t">Обзор B2B ИТ-рынка России и прогноз его развития</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/city.jpg"/><span class="chip">Новости</span></div><p class="cd__date">09.11.2026</p><p class="cd__t">Пулково и Рексофт завершили проект по импортозамещению системы обработки багажа</p></a><a class="cd"><div class="cd__img"><img alt="" loading="eager" src="assets/img/fs/speaker-woman-sq.jpg"/><span class="chip chip--red">Deep Dive</span></div><p class="cd__date">22.09.2026</p><p class="cd__t">«Наша главная задача — оставаться в целях, не теряя из виду ни людей, ни цифры»</p></a></div></section>
 <section class="section section_white">
 <div class="container">
 <div class="numbers">
-<div class="numbers__item -highlight" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: ;">
+<div class="numbers__item -scroll-visible -highlight" data-animation-in-up="data-animation-in-up" style="--scroll-order: ;">
 <div class="numbers__item-value">35</div>
 <div class="numbers__item-label">лет на рынке</div>
 </div>
-<div class="numbers__item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
+<div class="numbers__item -scroll-visible" data-animation-in-up="data-animation-in-up" style="--scroll-order: 1;">
 <div class="numbers__item-value">76</div>
 <div class="numbers__item-label">из 100 крупнейших компаний России — наши клиенты</div>
 </div>
-<div class="numbers__item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
+<div class="numbers__item -scroll-visible" data-animation-in-up="data-animation-in-up" style="--scroll-order: 2;">
 <div class="numbers__item-value">9</div>
 <div class="numbers__item-label">отраслевых центров<br/>
 экспертизы</div>
 </div>
-<div class="numbers__item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 3;">
+<div class="numbers__item -scroll-visible" data-animation-in-up="data-animation-in-up" style="--scroll-order: 3;">
 <div class="numbers__item-value">1500+</div>
 <div class="numbers__item-label">сотрудников</div>
 </div>
@@ -702,39 +835,69 @@
 <div class="section__heading">
 <div class="section__title" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 0;">
                         Индустрии                    </div>
-<div class="section__text" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 0;">
-                        Наши команды понимают специфику конкретных секторов экономики и владеют лучшими отраслевыми практиками                    </div>
+<div class="section__text" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 0;">Наши команды специализируются на конкретных индустриях, глубоко понимают их специфику и владеют лучшими отраслевыми практиками</div>
 </div>
 <div class="industries__tabs" data-animation-in-up="data-animation-in-up" data-dropdown="radio" data-scroll-animation="data-scroll-animation" style="--scroll-order: 0;">
 <input data-dropdown-value="data-dropdown-value" data-title-height-dropdown="data-title-height-dropdown" type="hidden" value="0"/>
-<div class="industries__tabs-control" data-dropdown-label="data-dropdown-label"><span>Горная добыча и металлургия</span>
+<div class="industries__tabs-control" data-dropdown-label="data-dropdown-label"><span>АПК</span>
 <svg fill="none" style="width: 2.4rem; height: 2.4rem;" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="currentColor"></path>
 <path d="M7.7251 10.8725C7.7251 11.0625 7.7951 11.2525 7.9451 11.4025L11.4751 14.9325C11.7651 15.2225 12.2451 15.2225 12.5351 14.9325L16.0651 11.4025C16.3551 11.1125 16.3551 10.6325 16.0651 10.3425C15.7751 10.0525 15.2951 10.0525 15.0051 10.3425L12.0051 13.3425L9.0051 10.3425C8.7151 10.0525 8.2351 10.0525 7.9451 10.3425C7.7951 10.4825 7.7251 10.6725 7.7251 10.8725Z" fill="var(--color-arrow)"></path>
 </svg> </div>
 <div class="industries__tabs-dropdown" data-dropdown-list="data-dropdown-list" data-lenis-prevent="data-lenis-prevent">
 <ul>
-<li class="-active" data-dropdown-id="0"><span>Горная добыча и металлургия</span></li>
-<li data-dropdown-id="1"><span>Нефть и газ</span></li>
-<li data-dropdown-id="2"><span>Транспорт и логистика</span></li>
-<li data-dropdown-id="3"><span>Банки и финансы</span></li>
-<li data-dropdown-id="4"><span>Страхование</span></li>
-<li data-dropdown-id="5"><span>Оптовая и розничная торговля</span></li>
-<li data-dropdown-id="6"><span>Государственные и социальные инициативы</span></li>
-<li data-dropdown-id="7"><span>Центр компетенций в АПК</span></li>
-<li data-dropdown-id="8"><span>Энергетика</span></li>
-</ul>
+
+
+
+
+
+
+
+
+
+<li class="-active" data-dropdown-id="7"><span>АПК</span></li><li class="" data-dropdown-id="0"><span>Горная добыча</span></li><li class="" data-dropdown-id="6"><span>Государство</span></li><li class="" data-dropdown-id="1"><span>Нефть и газ</span></li><li class="" data-dropdown-id="5"><span>Ритейл</span></li><li class="" data-dropdown-id="4"><span>Страхование</span></li><li class="" data-dropdown-id="3"><span>Финансы</span></li><li class="" data-dropdown-id="2"><span>Транспорт и логистика</span></li><li class="" data-dropdown-id="8"><span>Энергетика</span></li></ul>
 </div>
 </div>
 <div class="industries__items -start" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" data-title-height-items="data-title-height-items" style="--scroll-order: 1;">
 <div class="industries__background" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
 <img alt="" loading="lazy" src="assets/img/industrii.jpg"/>
 </div>
+
+
+
+
+
+
+
+
+
 <div class="industry-item -show" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/metals-and-mining/" style="--scroll-order: 1;">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 8;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
-<div class="industry-item__title" data-title-height-title="data-title-height-title">Горная добыча и металлургия</div>
+<div class="industry-item__title" data-title-height-title="data-title-height-title">АПК</div>
+<div class="industry-item__text">
+<p><span style="font-weight: 400;">Разработали больше 25 федеральных стратегий развития экспорта АПК, помогли разработать целевые бизнес-процессы и ИТ-архитектуру десяткам компаний отрасли</span></p>
+</div>
+<div class="industry-item__more">
+<div><span>Подробнее</span>
+<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
+<use xlink:href="#arrow-fill"></use>
+</svg> </div>
+</div>
+</div>
+</div>
+</a>
+<div class="industry-item__image">
+<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 8;">
+<img alt="" loading="lazy" src="assets/img/apk.jpg"/>
+</div>
+</div>
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
+<div class="industry-item__conatiner">
+<div class="industry-item__content" data-title-height="data-title-height">
+<div class="industry-item__title" data-title-height-title="data-title-height-title">Горная добыча</div>
 <div class="industry-item__text">Объединяем компетенции бизнес-консультанта, индустриального эксперта, ИТ-интегратора и разработчика</div>
 <div class="industry-item__more">
 <div><span>Подробнее</span>
@@ -750,9 +913,30 @@
 <img alt="" loading="lazy" src="assets/img/metals-banner-2_main.jpg"/>
 </div>
 </div>
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 7;">
+<div class="industry-item__conatiner">
+<div class="industry-item__content" data-title-height="data-title-height">
+<div class="industry-item__title" data-title-height-title="data-title-height-title">Государство</div>
+<div class="industry-item__text">
+<p><span style="font-weight: 400;">Разрабатываем стратегии и оказываем аналитическую поддержку федеральным и региональным органам власти</span></p>
 </div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/oil-and-gas/" style="--scroll-order: 2;">
+<div class="industry-item__more">
+<div><span>Подробнее</span>
+<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
+<use xlink:href="#arrow-fill"></use>
+</svg> </div>
+</div>
+</div>
+</div>
+</a>
+<div class="industry-item__image">
+<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 7;">
+<img alt="" loading="lazy" src="assets/img/gosudarstvo.jpg"/>
+</div>
+</div>
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
 <div class="industry-item__title" data-title-height-title="data-title-height-title">Нефть и газ</div>
@@ -773,35 +957,13 @@
 <img alt="" loading="lazy" src="assets/img/nef-i-gaz.jpg"/>
 </div>
 </div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/transport-and-logistics/" style="--scroll-order: 3;">
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 6;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
-<div class="industry-item__title" data-title-height-title="data-title-height-title">Транспорт и логистика</div>
-<div class="industry-item__text">Создали первый в России агрегатор международных логистических услуг, работаем с данными и улучшаем работоспособность сортировочных центров</div>
-<div class="industry-item__more">
-<div><span>Подробнее</span>
-<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-fill"></use>
-</svg> </div>
-</div>
-</div>
-</div>
-</a>
-<div class="industry-item__image">
-<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 3;">
-<img alt="" loading="lazy" src="assets/img/transport-i-logistika.jpg"/>
-</div>
-</div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/finance/" style="--scroll-order: 4;">
-<div class="industry-item__conatiner">
-<div class="industry-item__content" data-title-height="data-title-height">
-<div class="industry-item__title" data-title-height-title="data-title-height-title">Банки и финансы</div>
+<div class="industry-item__title" data-title-height-title="data-title-height-title">Ритейл</div>
 <div class="industry-item__text">
-<p><span style="font-weight: 400;">Создаем цифровые банки и системы ДБО, трансформируем операционные модели и помогаем банкам выигрывать в конкуренции за клиента с помощью ИИ</span></p>
+<p><span style="font-weight: 400;">Создали первый в России маркетплейс и продолжаем помогать ритейлу с выстраиванием цифровых каналов продаж, снижением затрат и запуском новых продуктов</span></p>
 </div>
 <div class="industry-item__more">
 <div><span>Подробнее</span>
@@ -813,13 +975,12 @@
 </div>
 </a>
 <div class="industry-item__image">
-<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 4;">
-<img alt="" loading="lazy" src="assets/img/finansy.jpg"/>
+<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 6;">
+<img alt="" loading="lazy" src="assets/img/ritejl.jpg"/>
 </div>
 </div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/insurance/" style="--scroll-order: 5;">
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 5;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
 <div class="industry-item__title" data-title-height-title="data-title-height-title">Страхование</div>
@@ -840,14 +1001,13 @@
 <img alt="" loading="lazy" src="assets/img/strahovanie.jpg"/>
 </div>
 </div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/retail/" style="--scroll-order: 6;">
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 4;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
-<div class="industry-item__title" data-title-height-title="data-title-height-title">Оптовая и розничная торговля</div>
+<div class="industry-item__title" data-title-height-title="data-title-height-title">Финансы</div>
 <div class="industry-item__text">
-<p><span style="font-weight: 400;">Создали первый в России маркетплейс и продолжаем помогать ритейлу с выстраиванием цифровых каналов продаж, снижением затрат и запуском новых продуктов</span></p>
+<p><span style="font-weight: 400;">Создаем цифровые банки и системы ДБО, трансформируем операционные модели и помогаем банкам выигрывать в конкуренции за клиента с помощью ИИ</span></p>
 </div>
 <div class="industry-item__more">
 <div><span>Подробнее</span>
@@ -859,19 +1019,16 @@
 </div>
 </a>
 <div class="industry-item__image">
-<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 6;">
-<img alt="" loading="lazy" src="assets/img/ritejl.jpg"/>
+<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 4;">
+<img alt="" loading="lazy" src="assets/img/finansy.jpg"/>
 </div>
 </div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/government-and-social-initiatives/" style="--scroll-order: 7;">
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 3;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
-<div class="industry-item__title" data-title-height-title="data-title-height-title">Государственные и социальные инициативы</div>
-<div class="industry-item__text">
-<p><span style="font-weight: 400;">Разрабатываем стратегии и оказываем аналитическую поддержку федеральным и региональным органам власти</span></p>
-</div>
+<div class="industry-item__title" data-title-height-title="data-title-height-title">Транспорт и логистика</div>
+<div class="industry-item__text">Создали первый в России агрегатор международных логистических услуг, работаем с данными и улучшаем работоспособность сортировочных центров</div>
 <div class="industry-item__more">
 <div><span>Подробнее</span>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
@@ -882,36 +1039,12 @@
 </div>
 </a>
 <div class="industry-item__image">
-<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 7;">
-<img alt="" loading="lazy" src="assets/img/gosudarstvo.jpg"/>
+<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 3;">
+<img alt="" loading="lazy" src="assets/img/transport-i-logistika.jpg"/>
 </div>
 </div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/agribusiness/" style="--scroll-order: 8;">
-<div class="industry-item__conatiner">
-<div class="industry-item__content" data-title-height="data-title-height">
-<div class="industry-item__title" data-title-height-title="data-title-height-title">Центр компетенций в АПК</div>
-<div class="industry-item__text">
-<p><span style="font-weight: 400;">Разработали больше 25 федеральных стратегий развития экспорта АПК, помогли разработать целевые бизнес-процессы и ИТ-архитектуру десяткам компаний отрасли</span></p>
-</div>
-<div class="industry-item__more">
-<div><span>Подробнее</span>
-<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-fill"></use>
-</svg> </div>
-</div>
-</div>
-</div>
-</a>
-<div class="industry-item__image">
-<div data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 8;">
-<img alt="" loading="lazy" src="assets/img/apk.jpg"/>
-</div>
-</div>
-</div>
-<div class="industry-item" data-title-height-item="data-title-height-item">
-<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/industries/energy/" style="--scroll-order: 9;">
+</div><div class="industry-item" data-title-height-item="data-title-height-item">
+<a class="industry-item__box" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 9;">
 <div class="industry-item__conatiner">
 <div class="industry-item__content" data-title-height="data-title-height">
 <div class="industry-item__title" data-title-height-title="data-title-height-title">Энергетика</div>
@@ -932,10 +1065,9 @@
 <img alt="" loading="lazy" src="assets/img/energetika.jpg"/>
 </div>
 </div>
-</div>
-</div>
+</div></div>
 <div class="industries__more" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 9;">
-<a class="button button_primary" href="https://www.reksoft.com/industries/">
+<a class="button button_primary">
 <span>Все индустрии</span>
 </a>
 </div>
@@ -954,43 +1086,43 @@
 <div class="swiper cases__slider" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" data-slider-cases="data-slider-cases" style="--scroll-order: 1;">
 <div class="swiper-wrapper">
 <div class="swiper-slide" style="--delay: 0;">
-<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/case-studies/digital-content-management-optimization-for-personalized-customer-communications/" style="--scroll-order: 0;">
+<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 0;">
 <img alt="" class="case-item__background" loading="lazy" src="assets/img/item-bg-1.jpg"/>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
 </svg><span class="case-item__number">[ 01 ]</span>
-<div class="case-item__title">Оптимизация управления цифровым контентом для персонализированной коммуникации с клиентами</div>
-<div class="case-item__aside">«Спортмастер»</div>
+<div class="case-item__title">Разработка новой системы дистанционного банковского обслуживания</div>
+<div class="case-item__aside">Ведущий универсальный коммерческий банк</div>
 </a>
 </div>
 <div class="swiper-slide" style="--delay: 1;">
-<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/case-studies/bi-localization-h-and-n/" style="--scroll-order: 1;">
+<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
 <img alt="" class="case-item__background" loading="lazy" src="assets/img/item-bg-2.jpg"/>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
 </svg><span class="case-item__number">[ 02 ]</span>
-<div class="case-item__title">Локализация BI-платформы</div>
-<div class="case-item__aside">«Логика молока» (Danone)</div>
+<div class="case-item__title">Оптимизация работы пультовых операторов</div>
+<div class="case-item__aside">Крупный нефтегазохимический холдинг</div>
 </a>
 </div>
 <div class="swiper-slide" style="--delay: 2;">
-<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/case-studies/digital-transformation-of-agency-network/" style="--scroll-order: 2;">
+<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
 <img alt="" class="case-item__background" loading="lazy" src="assets/img/item-bg-3.jpg"/>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
 </svg><span class="case-item__number">[ 03 ]</span>
-<div class="case-item__title">Цифровая трансформация агентской сети</div>
-<div class="case-item__aside">Ингосстрах</div>
+<div class="case-item__title">Повышение скорости создания новых цифровых сервисов</div>
+<div class="case-item__aside">Крупный многоформатный продуктовый и FMCG-ритейл</div>
 </a>
 </div>
 <div class="swiper-slide" style="--delay: 3;">
-<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" href="https://www.reksoft.com/case-studies/domodedovo/" style="--scroll-order: 3;">
+<a class="case-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 3;">
 <img alt="" class="case-item__background" loading="lazy" src="assets/img/item-bg-4.jpg"/>
 <svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-fill"></use>
 </svg><span class="case-item__number">[ 04 ]</span>
-<div class="case-item__title">Автоматизированная система обработки багажа для аэропорта</div>
-<div class="case-item__aside">Аэропорт Домодедово</div>
+<div class="case-item__title">Разработка дорожных карт развития креативных индустрий РФ</div>
+<div class="case-item__aside">АСИ</div>
 </a>
 </div>
 </div>
@@ -1006,10 +1138,10 @@
 </svg>
 </div>
 </div>
-<div class="swiper-current-total" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;"><span>1</span> — 5</div>
+<div class="swiper-current-total" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;"><span>1</span> — 4</div>
 </div>
 <div class="cases__more" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 4;">
-<a class="button button_primary" href="https://www.reksoft.com/case-studies/">
+<a class="button button_primary">
 <span>Все кейсы</span>
 </a>
 </div>
@@ -1026,21 +1158,17 @@
                             Помогаем бизнесу получать системные эффекты от использования технологий                        </div>
 </div>
 <div class="services__list">
+
+
+
+
+
+
+
+
+
 <div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/ai-first-transformation/">
-<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
-<div class="service-item__row">
-<span>
-<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-<path d="M26.0533 8.71984L21.96 4.6265C20.7067 3.37317 19.0133 2.6665 17.24 2.6665H10.6667C6.66667 2.6665 4 5.33317 4 9.33317V22.6665C4 26.6665 6.66667 29.3332 10.6667 29.3332H21.3333C25.3333 29.3332 28 26.6665 28 22.6665V13.4265C28 11.6532 27.2933 9.95984 26.0533 8.71984ZM13.3733 23.2932C13.76 23.6798 13.76 24.3198 13.3733 24.7065C13.1733 24.9065 12.92 24.9998 12.6667 24.9998C12.4133 24.9998 12.16 24.9065 11.96 24.7065L9.29333 22.0398C8.90667 21.6532 8.90667 21.0132 9.29333 20.6265L11.96 17.9598C12.3467 17.5732 12.9867 17.5732 13.3733 17.9598C13.76 18.3465 13.76 18.9865 13.3733 19.3732L11.4133 21.3332L13.3733 23.2932ZM22.7067 22.0398L20.04 24.7065C19.84 24.9065 19.5867 24.9998 19.3333 24.9998C19.08 24.9998 18.8267 24.9065 18.6267 24.7065C18.24 24.3198 18.24 23.6798 18.6267 23.2932L20.5867 21.3332L18.6267 19.3732C18.24 18.9865 18.24 18.3465 18.6267 17.9598C19.0133 17.5732 19.6533 17.5732 20.04 17.9598L22.7067 20.6265C23.0933 21.0132 23.0933 21.6532 22.7067 22.0398Z" fill="currentColor"></path></svg> </span>
-<div>Искусственный интеллект</div>
-<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-fill"></use>
-</svg> </div>
-</a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/reksoft-consulting/">
+<a class="service-item__link">
 <img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
 <div class="service-item__row">
 <span>
@@ -1051,22 +1179,8 @@
 <use xlink:href="#arrow-fill"></use>
 </svg> </div>
 </a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/business-applications/">
-<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
-<div class="service-item__row">
-<span>
-<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-<path d="M26.8 12.2933C24.3867 12.2933 23.4 10.5867 24.6 8.49333C25.2933 7.28 24.88 5.73333 23.6667 5.04L21.36 3.72C20.3067 3.09333 18.9467 3.46666 18.32 4.52L18.1733 4.77333C16.9733 6.86666 15 6.86666 13.7867 4.77333L13.64 4.52C13.04 3.46666 11.68 3.09333 10.6267 3.72L8.32 5.04C7.10667 5.73333 6.69334 7.29333 7.38667 8.50666C8.60001 10.5867 7.61334 12.2933 5.20001 12.2933C3.81334 12.2933 2.66667 13.4267 2.66667 14.8267V17.1733C2.66667 18.56 3.80001 19.7067 5.20001 19.7067C7.61334 19.7067 8.60001 21.4133 7.38667 23.5067C6.69334 24.72 7.10667 26.2667 8.32 26.96L10.6267 28.28C11.68 28.9067 13.04 28.5333 13.6667 27.48L13.8133 27.2267C15.0133 25.1333 16.9867 25.1333 18.2 27.2267L18.3467 27.48C18.9733 28.5333 20.3333 28.9067 21.3867 28.28L23.6933 26.96C24.9067 26.2667 25.32 24.7067 24.6267 23.5067C23.4133 21.4133 24.4 19.7067 26.8133 19.7067C28.2 19.7067 29.3467 18.5733 29.3467 17.1733V14.8267C29.3333 13.44 28.2 12.2933 26.8 12.2933ZM16 20.3333C13.6133 20.3333 11.6667 18.3867 11.6667 16C11.6667 13.6133 13.6133 11.6667 16 11.6667C18.3867 11.6667 20.3333 13.6133 20.3333 16C20.3333 18.3867 18.3867 20.3333 16 20.3333Z" fill="currentColor"></path></svg> </span>
-<div>Бизнес-приложения</div>
-<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-fill"></use>
-</svg> </div>
-</a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/industrial-automation/">
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
 <img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
 <div class="service-item__row">
 <span>
@@ -1077,38 +1191,8 @@
 <use xlink:href="#arrow-fill"></use>
 </svg> </div>
 </a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/mes/">
-<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
-<div class="service-item__row">
-<span>
-<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-<path d="M24.8933 2.6665H22.36C19.4533 2.6665 17.92 4.19984 17.92 7.1065V9.63984C17.92 12.5465 19.4533 14.0798 22.36 14.0798H24.8933C27.8 14.0798 29.3333 12.5465 29.3333 9.63984V7.1065C29.3333 4.19984 27.8 2.6665 24.8933 2.6665Z" fill="black"></path>
-<path d="M9.65335 17.9065H7.12002C4.20002 17.9065 2.66669 19.4398 2.66669 22.3465V24.8798C2.66669 27.7998 4.20002 29.3332 7.10669 29.3332H9.64002C12.5467 29.3332 14.08 27.7998 14.08 24.8932V22.3598C14.0934 19.4398 12.56 17.9065 9.65335 17.9065Z" fill="black"></path>
-<path d="M8.38669 14.1065C11.5458 14.1065 14.1067 11.5456 14.1067 8.3865C14.1067 5.22743 11.5458 2.6665 8.38669 2.6665C5.22762 2.6665 2.66669 5.22743 2.66669 8.3865C2.66669 11.5456 5.22762 14.1065 8.38669 14.1065Z" fill="black"></path>
-<path d="M23.6134 29.3332C26.7724 29.3332 29.3334 26.7723 29.3334 23.6132C29.3334 20.4541 26.7724 17.8932 23.6134 17.8932C20.4543 17.8932 17.8934 20.4541 17.8934 23.6132C17.8934 26.7723 20.4543 29.3332 23.6134 29.3332Z" fill="currentColor"></path></svg> </span>
-<div>Производственные системы (MES)</div>
-<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-fill"></use>
-</svg> </div>
-</a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/data-analytics/">
-<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
-<div class="service-item__row">
-<span>
-<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-<path d="M21.5867 2.6665H10.4133C5.56 2.6665 2.66666 5.55984 2.66666 10.4132V21.5732C2.66666 26.4398 5.56 29.3332 10.4133 29.3332H21.5733C26.4267 29.3332 29.32 26.4398 29.32 21.5865V10.4132C29.3333 5.55984 26.44 2.6665 21.5867 2.6665ZM10.1733 24.1998C10.1733 24.7465 9.72 25.1998 9.17333 25.1998C8.62666 25.1998 8.17333 24.7465 8.17333 24.1998V21.4398C8.17333 20.8932 8.62666 20.4398 9.17333 20.4398C9.72 20.4398 10.1733 20.8932 10.1733 21.4398V24.1998ZM17 24.1998C17 24.7465 16.5467 25.1998 16 25.1998C15.4533 25.1998 15 24.7465 15 24.1998V18.6665C15 18.1198 15.4533 17.6665 16 17.6665C16.5467 17.6665 17 18.1198 17 18.6665V24.1998ZM23.8267 24.1998C23.8267 24.7465 23.3733 25.1998 22.8267 25.1998C22.28 25.1998 21.8267 24.7465 21.8267 24.1998V15.9065C21.8267 15.3598 22.28 14.9065 22.8267 14.9065C23.3733 14.9065 23.8267 15.3598 23.8267 15.9065V24.1998ZM23.8267 11.6932C23.8267 12.2398 23.3733 12.6932 22.8267 12.6932C22.28 12.6932 21.8267 12.2398 21.8267 11.6932V10.3998C18.4267 13.8932 14.1733 16.3598 9.41333 17.5465C9.33333 17.5732 9.25333 17.5732 9.17333 17.5732C8.72 17.5732 8.32 17.2665 8.2 16.8132C8.06666 16.2798 8.38666 15.7332 8.93333 15.5998C13.4267 14.4798 17.4267 12.1198 20.6 8.7865H18.9333C18.3867 8.7865 17.9333 8.33317 17.9333 7.7865C17.9333 7.23984 18.3867 6.7865 18.9333 6.7865H22.84C22.8933 6.7865 22.9333 6.81317 22.9867 6.81317C23.0533 6.8265 23.12 6.8265 23.1867 6.85317C23.2533 6.87984 23.3067 6.91984 23.3733 6.95984C23.4133 6.9865 23.4533 6.99984 23.4933 7.0265C23.5067 7.03984 23.5067 7.05317 23.52 7.05317C23.5733 7.1065 23.6133 7.15984 23.6533 7.21317C23.6933 7.2665 23.7333 7.3065 23.7467 7.35984C23.7733 7.41317 23.7733 7.4665 23.7867 7.53317C23.8 7.59984 23.8267 7.6665 23.8267 7.7465C23.8267 7.75984 23.84 7.77317 23.84 7.7865V11.6932H23.8267Z" fill="currentColor"></path></svg> </span>
-<div>Обработка данных и сквозная аналитика</div>
-<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-fill"></use>
-</svg> </div>
-</a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/digital/">
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
 <img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
 <div class="service-item__row">
 <span>
@@ -1119,9 +1203,20 @@
 <use xlink:href="#arrow-fill"></use>
 </svg> </div>
 </a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/information-security/">
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
+<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
+<div class="service-item__row">
+<span>
+<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M26.8 12.2933C24.3867 12.2933 23.4 10.5867 24.6 8.49333C25.2933 7.28 24.88 5.73333 23.6667 5.04L21.36 3.72C20.3067 3.09333 18.9467 3.46666 18.32 4.52L18.1733 4.77333C16.9733 6.86666 15 6.86666 13.7867 4.77333L13.64 4.52C13.04 3.46666 11.68 3.09333 10.6267 3.72L8.32 5.04C7.10667 5.73333 6.69334 7.29333 7.38667 8.50666C8.60001 10.5867 7.61334 12.2933 5.20001 12.2933C3.81334 12.2933 2.66667 13.4267 2.66667 14.8267V17.1733C2.66667 18.56 3.80001 19.7067 5.20001 19.7067C7.61334 19.7067 8.60001 21.4133 7.38667 23.5067C6.69334 24.72 7.10667 26.2667 8.32 26.96L10.6267 28.28C11.68 28.9067 13.04 28.5333 13.6667 27.48L13.8133 27.2267C15.0133 25.1333 16.9867 25.1333 18.2 27.2267L18.3467 27.48C18.9733 28.5333 20.3333 28.9067 21.3867 28.28L23.6933 26.96C24.9067 26.2667 25.32 24.7067 24.6267 23.5067C23.4133 21.4133 24.4 19.7067 26.8133 19.7067C28.2 19.7067 29.3467 18.5733 29.3467 17.1733V14.8267C29.3333 13.44 28.2 12.2933 26.8 12.2933ZM16 20.3333C13.6133 20.3333 11.6667 18.3867 11.6667 16C11.6667 13.6133 13.6133 11.6667 16 11.6667C18.3867 11.6667 20.3333 13.6133 20.3333 16C20.3333 18.3867 18.3867 20.3333 16 20.3333Z" fill="currentColor"></path></svg> </span>
+<div>Внедрение и интеграция бизнес-приложений</div>
+<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
+<use xlink:href="#arrow-fill"></use>
+</svg> </div>
+</a>
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
 <img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
 <div class="service-item__row">
 <span>
@@ -1133,9 +1228,20 @@
 <use xlink:href="#arrow-fill"></use>
 </svg> </div>
 </a>
-</div>
-<div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
-<a class="service-item__link" href="https://www.reksoft.com/services/it-infrastructure/">
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
+<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
+<div class="service-item__row">
+<span>
+<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M26.0533 8.71984L21.96 4.6265C20.7067 3.37317 19.0133 2.6665 17.24 2.6665H10.6667C6.66667 2.6665 4 5.33317 4 9.33317V22.6665C4 26.6665 6.66667 29.3332 10.6667 29.3332H21.3333C25.3333 29.3332 28 26.6665 28 22.6665V13.4265C28 11.6532 27.2933 9.95984 26.0533 8.71984ZM13.3733 23.2932C13.76 23.6798 13.76 24.3198 13.3733 24.7065C13.1733 24.9065 12.92 24.9998 12.6667 24.9998C12.4133 24.9998 12.16 24.9065 11.96 24.7065L9.29333 22.0398C8.90667 21.6532 8.90667 21.0132 9.29333 20.6265L11.96 17.9598C12.3467 17.5732 12.9867 17.5732 13.3733 17.9598C13.76 18.3465 13.76 18.9865 13.3733 19.3732L11.4133 21.3332L13.3733 23.2932ZM22.7067 22.0398L20.04 24.7065C19.84 24.9065 19.5867 24.9998 19.3333 24.9998C19.08 24.9998 18.8267 24.9065 18.6267 24.7065C18.24 24.3198 18.24 23.6798 18.6267 23.2932L20.5867 21.3332L18.6267 19.3732C18.24 18.9865 18.24 18.3465 18.6267 17.9598C19.0133 17.5732 19.6533 17.5732 20.04 17.9598L22.7067 20.6265C23.0933 21.0132 23.0933 21.6532 22.7067 22.0398Z" fill="currentColor"></path></svg> </span>
+<div>Искусственный интеллект</div>
+<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
+<use xlink:href="#arrow-fill"></use>
+</svg> </div>
+</a>
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
 <img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
 <div class="service-item__row">
 <span>
@@ -1147,10 +1253,36 @@
 <use xlink:href="#arrow-fill"></use>
 </svg> </div>
 </a>
-</div>
-</div>
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
+<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
+<div class="service-item__row">
+<span>
+<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.5867 2.6665H10.4133C5.56 2.6665 2.66666 5.55984 2.66666 10.4132V21.5732C2.66666 26.4398 5.56 29.3332 10.4133 29.3332H21.5733C26.4267 29.3332 29.32 26.4398 29.32 21.5865V10.4132C29.3333 5.55984 26.44 2.6665 21.5867 2.6665ZM10.1733 24.1998C10.1733 24.7465 9.72 25.1998 9.17333 25.1998C8.62666 25.1998 8.17333 24.7465 8.17333 24.1998V21.4398C8.17333 20.8932 8.62666 20.4398 9.17333 20.4398C9.72 20.4398 10.1733 20.8932 10.1733 21.4398V24.1998ZM17 24.1998C17 24.7465 16.5467 25.1998 16 25.1998C15.4533 25.1998 15 24.7465 15 24.1998V18.6665C15 18.1198 15.4533 17.6665 16 17.6665C16.5467 17.6665 17 18.1198 17 18.6665V24.1998ZM23.8267 24.1998C23.8267 24.7465 23.3733 25.1998 22.8267 25.1998C22.28 25.1998 21.8267 24.7465 21.8267 24.1998V15.9065C21.8267 15.3598 22.28 14.9065 22.8267 14.9065C23.3733 14.9065 23.8267 15.3598 23.8267 15.9065V24.1998ZM23.8267 11.6932C23.8267 12.2398 23.3733 12.6932 22.8267 12.6932C22.28 12.6932 21.8267 12.2398 21.8267 11.6932V10.3998C18.4267 13.8932 14.1733 16.3598 9.41333 17.5465C9.33333 17.5732 9.25333 17.5732 9.17333 17.5732C8.72 17.5732 8.32 17.2665 8.2 16.8132C8.06666 16.2798 8.38666 15.7332 8.93333 15.5998C13.4267 14.4798 17.4267 12.1198 20.6 8.7865H18.9333C18.3867 8.7865 17.9333 8.33317 17.9333 7.7865C17.9333 7.23984 18.3867 6.7865 18.9333 6.7865H22.84C22.8933 6.7865 22.9333 6.81317 22.9867 6.81317C23.0533 6.8265 23.12 6.8265 23.1867 6.85317C23.2533 6.87984 23.3067 6.91984 23.3733 6.95984C23.4133 6.9865 23.4533 6.99984 23.4933 7.0265C23.5067 7.03984 23.5067 7.05317 23.52 7.05317C23.5733 7.1065 23.6133 7.15984 23.6533 7.21317C23.6933 7.2665 23.7333 7.3065 23.7467 7.35984C23.7733 7.41317 23.7733 7.4665 23.7867 7.53317C23.8 7.59984 23.8267 7.6665 23.8267 7.7465C23.8267 7.75984 23.84 7.77317 23.84 7.7865V11.6932H23.8267Z" fill="currentColor"></path></svg> </span>
+<div>Обработка данных и сквозная аналитика</div>
+<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
+<use xlink:href="#arrow-fill"></use>
+</svg> </div>
+</a>
+</div><div class="service-item" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation">
+<a class="service-item__link">
+<img alt="" class="service-item__background" loading="lazy" src="assets/img/pattern.jpg"/>
+<div class="service-item__row">
+<span>
+<svg fill="none" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M24.8933 2.6665H22.36C19.4533 2.6665 17.92 4.19984 17.92 7.1065V9.63984C17.92 12.5465 19.4533 14.0798 22.36 14.0798H24.8933C27.8 14.0798 29.3333 12.5465 29.3333 9.63984V7.1065C29.3333 4.19984 27.8 2.6665 24.8933 2.6665Z" fill="black"></path>
+<path d="M9.65335 17.9065H7.12002C4.20002 17.9065 2.66669 19.4398 2.66669 22.3465V24.8798C2.66669 27.7998 4.20002 29.3332 7.10669 29.3332H9.64002C12.5467 29.3332 14.08 27.7998 14.08 24.8932V22.3598C14.0934 19.4398 12.56 17.9065 9.65335 17.9065Z" fill="black"></path>
+<path d="M8.38669 14.1065C11.5458 14.1065 14.1067 11.5456 14.1067 8.3865C14.1067 5.22743 11.5458 2.6665 8.38669 2.6665C5.22762 2.6665 2.66669 5.22743 2.66669 8.3865C2.66669 11.5456 5.22762 14.1065 8.38669 14.1065Z" fill="black"></path>
+<path d="M23.6134 29.3332C26.7724 29.3332 29.3334 26.7723 29.3334 23.6132C29.3334 20.4541 26.7724 17.8932 23.6134 17.8932C20.4543 17.8932 17.8934 20.4541 17.8934 23.6132C17.8934 26.7723 20.4543 29.3332 23.6134 29.3332Z" fill="currentColor"></path></svg> </span>
+<div>MES</div>
+<svg class="icon icon_arrow-fill" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
+<use xlink:href="#arrow-fill"></use>
+</svg> </div>
+</a>
+</div></div>
 <div class="services__more" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 5;">
-<a class="button button_primary" href="https://www.reksoft.com/services/">
+<a class="button button_primary">
 <span>Все услуги</span>
 </a>
 </div>
@@ -1169,27 +1301,27 @@
 <div class="swiper solutions__slider" data-slider-arrow-count="data-slider-arrow-count">
 <div class="swiper-wrapper" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
 <div class="swiper-slide">
-<a class="solutions__slide" href="https://www.reksoft.com/solutions/airports/">
-<img alt="Автоматизированная система обработки багажа для аэропортов" class="solutions__slide-background" loading="lazy" src="assets/img/reksoft.-avtomatizirovannaya-sistema-upravleniya-pgr-scaled.jpg"/>
+<a class="solutions__slide">
+<img alt="Reksoft brain ERM" class="solutions__slide-background" loading="lazy" src="assets/img/fs/brain.jpg"/>
 <div class="button-blur">
-<span>Автоматизированная система обработки багажа для аэропортов</span>
+<span>Reksoft brain ERM</span>
 <svg class="icon icon_arrow-export" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-export"></use>
 </svg> </div>
 </a>
 </div>
 <div class="swiper-slide">
-<a class="solutions__slide" href="https://www.reksoft.com/solutions/reksoft-t2-analytics/">
-<img alt="Рексофт T2 Аналитика (создание BI-решений)" class="solutions__slide-background" loading="lazy" src="assets/img/reksoft-t2-analitika-sozdanie-bi-reshenij-scaled.jpg"/>
+<a class="solutions__slide">
+<img alt="Reksoft T2 Аналитика" class="solutions__slide-background" loading="lazy" src="assets/img/fs/cylinders.jpg"/>
 <div class="button-blur">
-<span>Рексофт T2 Аналитика (создание BI-решений)</span>
+<span>Reksoft T2 Аналитика</span>
 <svg class="icon icon_arrow-export" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
 <use xlink:href="#arrow-export"></use>
 </svg> </div>
 </a>
 </div>
 <div class="swiper-slide">
-<a class="solutions__slide" href="https://www.reksoft.com/solutions/reksoft-open-mining/">
+<a class="solutions__slide">
 <img alt="Автоматизированная система управления открытыми горными работами" class="solutions__slide-background" loading="lazy" src="assets/img/1920_reksoft.-avtomatizirovannaya-sistema-upravleniya-ogr-scaled.jpg"/>
 <div class="button-blur">
 <span>Автоматизированная система управления открытыми горными работами</span>
@@ -1199,7 +1331,7 @@
 </a>
 </div>
 <div class="swiper-slide">
-<a class="solutions__slide" href="https://www.reksoft.com/solutions/reksoft-ai-hub/">
+<a class="solutions__slide">
 <img alt="Рексофт ИИ Хаб (ИИ-трансформация)" class="solutions__slide-background" loading="lazy" src="assets/img/ai-reksoft_web_mainbanner_3_screen.jpg"/>
 <div class="button-blur">
 <span>Рексофт ИИ Хаб (ИИ-трансформация)</span>
@@ -1208,26 +1340,8 @@
 </svg> </div>
 </a>
 </div>
-<div class="swiper-slide">
-<a class="solutions__slide" href="https://www.reksoft.com/solutions/reksoft-dino/">
-<img alt="Reksoft DINO" class="solutions__slide-background" loading="lazy" src="assets/img/reksoft.-lakehouse-platforma-dino-scaled.jpg"/>
-<div class="button-blur">
-<span>Reksoft DINO</span>
-<svg class="icon icon_arrow-export" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-export"></use>
-</svg> </div>
-</a>
-</div>
-<div class="swiper-slide">
-<a class="solutions__slide" href="https://www.reksoft.com/solutions/reksoft-dam/">
-<img alt="Рексофт DAM 2.0 (управление цифровыми активами)" class="solutions__slide-background" loading="lazy" src="assets/img/1920_reksoft.-dam-scaled.jpg"/>
-<div class="button-blur">
-<span>Рексофт DAM 2.0 (управление цифровыми активами)</span>
-<svg class="icon icon_arrow-export" style="width: 3.2rem; height: 3.2rem;" viewbox="0 0 32 32">
-<use xlink:href="#arrow-export"></use>
-</svg> </div>
-</a>
-</div>
+
+
 </div>
 <div class="solutions__slider__controls" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
 <div class="swiper-button-prev">
@@ -1239,10 +1353,10 @@
 <use xlink:href="#arrow"></use>
 </svg> </div>
 </div>
-<div class="swiper-current-total" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;"><span>1</span> — 6</div>
+<div class="swiper-current-total" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;"><span>1</span> — 4</div>
 </div>
 <div class="solutions__more" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
-<a class="button button_primary" href="https://www.reksoft.com/solutions/">
+<a class="button button_primary">
 <span>Все решения</span>
 </a>
 </div>
@@ -1258,7 +1372,7 @@
 <div class="career__text" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 1;">
                         Мы поддерживаем стремление постоянно развиваться и помогаем строить карьеру                    </div>
 <div class="career__action" data-animation-in-up="data-animation-in-up" data-scroll-animation="data-scroll-animation" style="--scroll-order: 2;">
-<a class="button button_secondary" href="https://career.reksoft.com/" rel="nofollow">
+<a class="button button_secondary" rel="nofollow">
 <span>Карьерный сайт</span>
 </a>
 </div>
@@ -1275,52 +1389,52 @@
 <div class="container footer__container">
 <div class="footer__hero">
 <div class="footer__logo" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 0;">
-<a href="https://www.reksoft.com">
+<a>
 <svg class="icon icon_logo" style="width: 22.5rem; height: 3.4rem;" viewbox="0 0 225 34">
 <use xlink:href="#logo"></use>
 </svg> </a>
 </div>
 <div class="footer__content">
 <ul class="footer__menu" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 1;">
-<li><a href="https://www.reksoft.com/about-us/">О нас</a></li>
-<li><a href="https://www.reksoft.com/industries/">Индустрии</a></li>
-<li><a href="https://www.reksoft.com/services/">Услуги</a></li>
-<li><a href="https://www.reksoft.com/solutions/">Решения</a></li>
-<li><a href="https://www.reksoft.com/case-studies/">Кейсы</a></li>
-<li><a href="https://www.reksoft.com/news/">Публикации</a></li>
-<li><a href="https://ventures.reksoft.com/" rel="nofollow">Reksoft Ventures</a></li>
-<li><a href="https://www.reksoft.com/contacts/">Контакты</a></li>
+<li><a>О нас</a></li>
+<li><a>Индустрии</a></li>
+<li><a>Услуги</a></li>
+<li><a>Решения</a></li>
+<li><a>Кейсы</a></li>
+<li><a>Публикации</a></li>
+
+<li><a>Контакты</a></li>
 </ul>
 <div class="footer__contacts" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 2;">
-<a class="footer__phone" href="tel:+74952521999">+7 495 252–19–99</a>
+<a class="footer__phone">+7 495 252–19–99</a>
 <div>
-<span>127006, Москва, ул. Тверская, д. 18, к. 1</span>
-<a href="mailto:info@reksoft.com">info@reksoft.com</a>
+<span>125375, Москва, ул. Тверская, д. 18, к. 1</span>
+<a>info@reksoft.com</a>
 </div>
 </div>
 <div class="footer__social" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 2;">
 <ul>
 <li>
-<a href="https://t.me/Reksoft_group" rel="nofollow" target="_blank">
+<a rel="nofollow">
 <svg fill="none" style="width: 4rem; height: 4rem;" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
 <path d="M8.60186 19.1261C15.1085 15.9987 19.4472 13.9369 21.6182 12.9407C27.8165 10.0964 29.1045 9.60234 29.944 9.58585C30.1286 9.58244 30.5415 9.63292 30.8089 9.87231C31.0347 10.0744 31.0968 10.3475 31.1265 10.5391C31.1563 10.7308 31.1933 11.1674 31.1639 11.5085C30.828 15.4021 29.3746 24.8508 28.6352 29.2117C28.3223 31.0569 27.7062 31.6756 27.1098 31.7362C25.8137 31.8678 24.8294 30.7912 23.5741 29.8833C21.6097 28.4627 20.4999 27.5783 18.5931 26.1921C16.3894 24.59 17.818 23.7094 19.0738 22.2704C19.4025 21.8938 25.1133 16.1632 25.2238 15.6433C25.2377 15.5783 25.2505 15.3359 25.12 15.2079C24.9895 15.08 24.7969 15.1237 24.6579 15.1585C24.4608 15.2079 21.3227 17.4962 15.2433 22.0236C14.3526 22.6984 13.5457 23.0272 12.8229 23.0099C12.0259 22.9909 10.493 22.5128 9.35337 22.1042C7.9556 21.6029 6.84468 21.3379 6.94142 20.4866C6.99181 20.0432 7.54528 19.5897 8.60186 19.1261Z" fill="currentColor"></path>
 </svg> </a>
 </li>
 <li>
-<a href="https://vk.com/reksoft_live" rel="nofollow" target="_blank">
+<a rel="nofollow">
 <svg fill="none" style="width: 4rem; height: 4rem;" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
 <path clip-rule="evenodd" d="M5.10449 12.6406C5.3464 22.1564 11.1521 27.875 21.3307 27.875H21.9077V22.4309C25.6479 22.7359 28.4762 24.9776 29.6113 27.875H34.8962C33.4447 23.5441 29.6298 21.1499 27.248 20.2349C29.6298 19.1064 32.9793 16.3616 33.7795 12.6406H28.9784C27.9363 15.6601 24.8478 18.4049 21.9077 18.6642V12.6406H17.1066V23.1933C14.1293 22.5834 10.3705 19.625 10.2031 12.6406H5.10449Z" fill="currentColor" fill-rule="evenodd"></path>
 </svg> </a>
 </li>
 <li>
-<a href="https://rutube.ru/channel/46860513/" rel="nofollow" target="_blank">
+<a rel="nofollow">
 <svg fill="none" style="width: 4rem; height: 4rem;" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
 <path d="M24.708 19.0868H12.8906V14.4105H24.708C25.3983 14.4105 25.8783 14.5308 26.1192 14.7409C26.36 14.9511 26.5092 15.3408 26.5092 15.91V17.5891C26.5092 18.1889 26.36 18.5786 26.1192 18.7887C25.8783 18.9988 25.3983 19.0886 24.708 19.0886V19.0868ZM25.5188 10.0018H7.87891V30H12.8906V23.4938H22.1267L26.5092 30H32.1213L27.2894 23.4632C29.0708 23.1992 29.8707 22.6533 30.5304 21.7536C31.1901 20.8539 31.521 19.4155 31.521 17.4957V15.9962C31.521 14.8577 31.4004 13.958 31.1901 13.2684C30.9798 12.5788 30.6204 11.979 30.1098 11.4402C29.5705 10.9302 28.9701 10.5711 28.2493 10.3304C27.5285 10.1203 26.6279 10 25.5188 10V10.0018Z" fill="currentColor"></path>
 <path d="M60 9.53674e-06C60 11.0457 51.0458 20 40 20C37.7542 20 35.5952 19.6299 33.58 18.9473C33.623 18.472 33.6421 17.9861 33.6421 17.4957V15.9962C33.6421 14.723 33.5091 13.6007 33.2191 12.6496C32.9061 11.6239 32.3697 10.7412 31.6494 9.98121L31.6094 9.93903L31.5673 9.89909C30.8 9.17336 29.9301 8.6553 28.9209 8.31837L28.8821 8.30542L28.8428 8.29397C27.8821 8.01394 26.773 7.87879 25.5186 7.87879H23.3974V7.88058H21.6125C20.5747 5.46233 20 2.79828 20 9.53674e-06C20 -11.0457 28.9543 -20 40 -20C51.0458 -20 60 -11.0457 60 9.53674e-06Z" fill="currentColor"></path>
 </svg> </a>
 </li>
 <li>
-<a href="https://dzen.ru/reksoft" rel="nofollow" target="_blank">
+<a rel="nofollow">
 <svg fill="none" style="width: 4rem; height: 4rem;" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
 <path d="M36.0987 19.887C36.0987 19.7289 35.9702 19.598 35.8121 19.5905C30.1381 19.3756 26.6848 18.6519 24.269 16.2361C21.8483 13.8153 21.127 10.3596 20.9121 4.67326C20.9071 4.51517 20.7762 4.38672 20.6157 4.38672H19.9537C19.7956 4.38672 19.6647 4.51517 19.6572 4.67326C19.4423 10.3571 18.7211 13.8153 16.3003 16.2361C13.882 18.6544 10.4312 19.3756 4.75724 19.5905C4.59915 19.5955 4.4707 19.7264 4.4707 19.887V20.549C4.4707 20.7071 4.59915 20.838 4.75724 20.8454C10.4312 21.0603 13.8845 21.784 16.3003 24.1999C18.7161 26.6157 19.4374 30.0616 19.6548 35.7255C19.6597 35.8837 19.7906 36.0121 19.9512 36.0121H20.6157C20.7738 36.0121 20.9047 35.8837 20.9121 35.7255C21.1294 30.0616 21.8507 26.6157 24.2665 24.1999C26.6848 21.7816 30.1356 21.0603 35.8096 20.8454C35.9677 20.8404 36.0962 20.7095 36.0962 20.549V19.887H36.0987Z" fill="currentColor"></path>
 </svg> </a>
@@ -1332,65 +1446,134 @@
 <div class="footer__bottom">
 <ul class="footer__info" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 4;">
 <li>
-<a href="https://www.reksoft.com/it-accreditation">Сведения об ИТ-аккредитации</a>
+<a>ИТ-аккредитация</a>
 </li>
 <li>
-<a href="https://www.reksoft.com/wp-content/uploads/2026/03/personal-data-policy-2026.pdf" target="_blank">Политика обработки персональных данных</a>
+<a>Политика обработки персональных данных</a>
 </li>
 <li>
-<a href="https://www.reksoft.com/data-protection-and-security/">Защита и безопасность данных</a>
+<a>Данные о специальной оценке условий труда</a>
 </li>
 <li>
-<a href="https://www.reksoft.com/risk-management/">Управление рисками</a>
+<a>Управление качеством и рисками</a>
 </li>
 <li>
-<a href="https://www.reksoft.com/quality-management/">Управление качеством</a>
+<a>Защита и безопасность данных</a>
 </li>
-<li>
-<a href="https://www.reksoft.com/wp-content/uploads/2026/12/reksoft-compliance-policy.pdf" target="_blank">Политика в области комплаенс</a>
-</li>
-<li>
-<a href="https://www.reksoft.com/wp-content/uploads/2026/12/reksoft-code-of-conduct-and-anti-corruption.pdf" target="_blank">Кодекс деловой этики и противодействия коррупции</a>
-</li>
-<li>
-<a href="https://www.reksoft.com/wp-content/uploads/2026/02/reksoft-work-safety-charts.pdf" target="_blank">Данные о специальной оценке труда</a>
-</li>
+
+
+
 </ul>
 <div class="footer__site-map" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 5;">
 </div>
 <div class="footer__partner" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 6;">
 <svg fill="none" style="width: 18rem; height: 5.3rem;" viewbox="0 0 180 53" xmlns="http://www.w3.org/2000/svg"> <path d="M65.2734 37.2308C65.7991 37.2308 66.2196 37.076 66.5159 36.7565C66.8218 36.4467 67.0321 36.0498 67.1468 35.5755L60.5898 21.5293H64.9484L69.154 31.5969L72.8435 21.5293H76.9917L71.0943 35.3529C70.3201 37.1824 69.5076 38.5377 68.6378 39.4089C67.7776 40.2898 66.8122 40.7255 65.7417 40.7255C65.4072 40.7255 65.1109 40.7061 64.8624 40.6771C64.6138 40.6383 64.4036 40.5996 64.222 40.5512C64.0404 40.5028 63.8779 40.4447 63.7441 40.3963C63.6102 40.3479 63.4764 40.2995 63.3522 40.2608V36.7081C63.5911 36.8727 63.8779 36.9985 64.1933 37.0856C64.5087 37.1825 64.8719 37.2212 65.2734 37.2212V37.2308Z" fill="currentColor"></path> <path d="M85.6229 34.9845C85.3648 35.0619 85.0781 35.1297 84.7627 35.1878C84.4473 35.2459 84.1223 35.2943 83.7782 35.3233C83.4341 35.362 83.1091 35.3717 82.8032 35.3717C82.0195 35.3717 81.3313 35.3039 80.7291 35.1587C80.1269 35.0232 79.6204 34.7909 79.2094 34.4811C78.7984 34.1713 78.4925 33.7551 78.2822 33.2517C78.0719 32.7483 77.9668 32.1191 77.9668 31.3834V26.3593H81.532V30.6671C81.532 31.0639 81.5798 31.3931 81.6754 31.6448C81.771 31.8965 81.9239 32.0997 82.1246 32.2546C82.3253 32.4095 82.5738 32.516 82.8797 32.5741C83.1856 32.6322 83.5392 32.6612 83.9502 32.6612C84.562 32.6612 85.0494 32.6031 85.4126 32.487C85.7758 32.3708 86.053 32.245 86.2538 32.0997V26.3496H89.819V40.2409H86.2538V34.7618C86.1008 34.8296 85.9001 34.8974 85.6325 34.9651L85.6229 34.9845Z" fill="currentColor"></path> <path d="M99.4643 31.5968C99.5885 31.5774 99.7223 31.5581 99.8753 31.5193C100.019 31.4903 100.162 31.4322 100.286 31.3451C100.411 31.2676 100.516 31.1515 100.602 31.016C100.688 30.8804 100.726 30.6868 100.726 30.4448C100.726 30.2028 100.688 30.0092 100.621 29.8156C100.554 29.622 100.43 29.4574 100.258 29.3219C100.086 29.1864 99.8657 29.0702 99.5885 28.9928C99.3114 28.9153 98.9577 28.8766 98.5371 28.8766C98.0592 28.8766 97.6769 28.925 97.3901 29.0218C97.1034 29.1186 96.874 29.2541 96.702 29.4284C96.5299 29.6026 96.4152 29.8059 96.3387 30.0382C96.2623 30.2706 96.2049 30.5223 96.1763 30.7836H92.611C92.611 30.6094 92.6397 30.3771 92.6971 30.077C92.7544 29.7769 92.85 29.4477 93.0029 29.0896C93.1463 28.7314 93.3566 28.3732 93.6242 28.0054C93.8918 27.6375 94.2359 27.3084 94.6661 27.0083C95.0962 26.7082 95.6219 26.4565 96.2432 26.2629C96.8645 26.0693 97.61 25.9628 98.4702 25.9531C99.6937 25.9531 100.688 26.079 101.443 26.3307C102.198 26.5823 102.791 26.9115 103.221 27.3084C103.641 27.715 103.928 28.1602 104.081 28.6636C104.224 29.1573 104.301 29.651 104.301 30.1447V37.5115C104.301 37.9277 104.32 38.2666 104.368 38.5376C104.415 38.8087 104.473 39.0216 104.549 39.1765C104.626 39.3314 104.712 39.4476 104.807 39.525C104.903 39.5928 105.008 39.6508 105.113 39.6799V40.251H101.175C101.108 40.0865 101.032 39.8735 100.955 39.6121C100.879 39.3411 100.841 39.0216 100.841 38.6344C100.563 38.9248 100.296 39.1959 100.028 39.4379C99.7606 39.6799 99.4643 39.9025 99.1393 40.0768C98.8143 40.2607 98.432 40.4059 98.0114 40.5124C97.5813 40.6189 97.0652 40.6673 96.463 40.6673C95.8608 40.6673 95.2873 40.5802 94.7712 40.3962C94.2551 40.2123 93.8058 39.9413 93.4331 39.5831C93.0603 39.2249 92.764 38.7796 92.5537 38.2472C92.3434 37.7148 92.2383 37.0952 92.2383 36.3886C92.2383 35.8174 92.3243 35.2947 92.5059 34.801C92.678 34.317 92.936 33.8813 93.2514 33.5135C93.5764 33.1456 93.9683 32.8359 94.4367 32.5939C94.905 32.3518 95.4212 32.1873 96.0042 32.1002L99.493 31.5774L99.4643 31.5968ZM96.874 38.0245C97.0938 38.0923 97.3232 38.131 97.5813 38.131C97.7151 38.131 97.8872 38.1117 98.0975 38.0826C98.3077 38.0536 98.5276 37.9955 98.7665 37.9084C99.0055 37.8213 99.2349 37.7051 99.4738 37.5599C99.7128 37.4147 99.9135 37.2211 100.105 36.9791C100.286 36.7371 100.439 36.4466 100.554 36.1078C100.669 35.7593 100.726 35.3624 100.726 34.8881V33.4845C100.506 33.6006 100.286 33.7168 100.076 33.8136C99.8657 33.9104 99.5694 33.9975 99.2062 34.0653L98.2599 34.2395C97.8489 34.317 97.4857 34.4041 97.1799 34.5106C96.874 34.6171 96.6159 34.7429 96.4057 34.9075C96.1954 35.072 96.0424 35.2753 95.9373 35.5173C95.8322 35.7593 95.7844 36.0497 95.7844 36.4079C95.7844 36.708 95.8322 36.9597 95.9182 37.1823C96.0138 37.3953 96.138 37.5792 96.3005 37.7148C96.463 37.8503 96.6542 37.9568 96.874 38.0245Z" fill="currentColor"></path> <path d="M113.151 37.5986C113.562 37.5986 113.916 37.5115 114.222 37.3469C114.527 37.1824 114.776 36.9791 114.977 36.7274C115.177 36.4854 115.33 36.2143 115.426 35.9336C115.521 35.6529 115.569 35.4012 115.569 35.1688H119.278C119.278 35.4012 119.24 35.6916 119.154 36.0594C119.077 36.4273 118.943 36.8145 118.762 37.2211C118.58 37.6276 118.332 38.0342 118.026 38.4505C117.72 38.8667 117.337 39.2346 116.879 39.5637C116.42 39.8929 115.885 40.1542 115.273 40.3672C114.661 40.5705 113.954 40.677 113.141 40.677C112.09 40.677 111.172 40.5124 110.37 40.1929C109.567 39.8735 108.898 39.3992 108.353 38.7699C107.808 38.1407 107.397 37.376 107.12 36.4563C106.843 35.5367 106.699 34.4912 106.699 33.3102C106.699 32.1292 106.852 31.0837 107.158 30.1641C107.464 29.2541 107.894 28.4797 108.458 27.8602C109.022 27.2309 109.7 26.7663 110.494 26.4371C111.287 26.1177 112.167 25.9531 113.141 25.9531C113.562 25.9531 113.992 25.9918 114.441 26.0596C114.891 26.1274 115.33 26.2435 115.77 26.4081C116.21 26.5727 116.621 26.7856 117.022 27.0567C117.424 27.3277 117.777 27.6472 118.093 28.0441C118.408 28.441 118.666 28.9056 118.876 29.4284C119.087 29.9608 119.211 30.5707 119.268 31.2676H115.56C115.493 30.8998 115.397 30.5803 115.282 30.3093C115.168 30.0286 115.015 29.7962 114.824 29.6123C114.633 29.4187 114.403 29.2735 114.136 29.1767C113.858 29.0799 113.533 29.0315 113.151 29.0315C112.558 29.0315 112.08 29.167 111.727 29.4477C111.373 29.7285 111.096 30.077 110.905 30.5029C110.714 30.9288 110.58 31.3935 110.522 31.8969C110.456 32.4002 110.427 32.8746 110.427 33.3102C110.427 33.7458 110.456 34.2492 110.503 34.7526C110.551 35.256 110.675 35.7206 110.857 36.1466C111.039 36.5628 111.316 36.9113 111.679 37.1823C112.042 37.4534 112.539 37.5889 113.161 37.5889L113.151 37.5986Z" fill="currentColor"></path> <path d="M132.534 26.3691V29.3023H128.386V40.2605H124.84V29.3023H120.691V26.3691H132.544H132.534Z" fill="currentColor"></path> <path d="M143.545 34.307H138.307V40.2605H134.742V26.3691H138.307V31.3933H143.545V26.3691H147.091V40.2605H143.545V34.307Z" fill="currentColor"></path> <path d="M159.287 40.2605V31.8869H159.221L154.375 40.2605H150.484V26.3691H154.05V34.9363H154.097L159.096 26.3691H162.834V40.2605H159.287Z" fill="currentColor"></path> <path d="M180 40.2604H175.355L171.331 34.3941L169.897 35.8558V40.2507H166.332V26.3594H169.897V31.6352L175.03 26.3594H179.761L174.103 32.1289L180 40.2507V40.2604Z" fill="currentColor"></path> <path d="M18.5237 36.6315C19.8523 36.6315 20.9228 36.4862 21.7544 36.1862C23.3219 35.615 24.1057 34.5695 24.1057 33.0304C24.1057 32.1301 23.7138 31.4331 22.9396 30.9394C22.1654 30.4554 20.9419 30.0294 19.2692 29.6616L16.4209 29.013C13.6203 28.3741 11.6896 27.6771 10.619 26.922C8.80299 25.6636 7.90452 23.6985 7.90452 21.0267C7.90452 18.5873 8.78388 16.5641 10.533 14.9474C12.2822 13.3308 14.8533 12.5273 18.2465 12.5273C21.0757 12.5273 23.4939 13.2921 25.5012 14.8119C27.4988 16.3317 28.5502 18.5389 28.6458 21.4333H23.2454C23.1498 19.7973 22.4425 18.6357 21.1331 17.9387C20.2537 17.4837 19.1736 17.2514 17.8642 17.2514C16.4209 17.2514 15.2643 17.5515 14.3945 18.142C13.5343 18.7325 13.1042 19.5553 13.1042 20.6201C13.1042 21.5978 13.5343 22.3239 14.385 22.7982C14.9298 23.1177 16.0959 23.4952 17.8833 23.9211L22.519 25.0441C24.5453 25.5378 26.0842 26.196 27.1165 27.0189C28.7223 28.2967 29.5252 30.1553 29.5252 32.5754C29.5252 34.9955 28.5885 37.1252 26.7055 38.7708C24.8225 40.4165 22.1749 41.2393 18.7435 41.2393C15.3121 41.2393 12.4829 40.4262 10.4757 38.8095C8.46845 37.1929 7.46484 34.9664 7.46484 32.1301H12.827C12.999 33.3789 13.3336 34.3082 13.8306 34.918C14.7386 36.041 16.3062 36.6024 18.5141 36.6024L18.5237 36.6315Z" fill="currentColor"></path> <path d="M45.5249 40.5618H39.2451L34.4851 31.956L32.3345 34.2308V40.5715H27.2305V13.4277H32.3345V28.0935L38.815 20.5234H45.2572L38.3084 28.229L45.5344 40.5715L45.5249 40.5618Z" fill="currentColor"></path> <path d="M13.1125 0.484375H51.8519V39.7189C51.8519 46.7856 46.1934 52.5163 39.2159 52.5163H13.1125C6.13502 52.5163 0.476562 46.7856 0.476562 39.7189V13.2818C0.476562 6.21515 6.13502 0.484375 13.1125 0.484375Z" stroke="black" stroke-miterlimit="10"></path> </svg> </div>
-<div class="footer__deveoper" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 6;">Сделано в <a href="https://www.uplab.ru/" rel="nofollow" target="_blank">uplab</a></div>
+<div class="footer__deveoper" data-animation-in-up="" data-scroll-animation="" style="--scroll-order: 6;">Сделано в <a rel="nofollow">uplab</a></div>
 </div>
 </div>
 </footer>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </div>
-
-
 <script src="assets/js/vendor/lenis.min.js"></script>
 <script src="assets/js/vendor/swiper-bundle.min.js"></script>
 <script src="assets/js/vendor/simplebar.min.js"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/js/variants.js"></script>
 <script src="assets/js/app.js"></script>
+<script>(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fs = $('.fs'), track = $('.fs__track'), slides = $$('.fs__slide'), cnt = $('.fs__cnt'), prev = $('[data-prev]'), next = $('[data-next]');
+  const five = $('.fs__five-track'), fiveCards = $$('.fs__five .cd'), mob = $('.fs__m');
+  const DES = () => innerWidth > 990;
+  let i = 0, j = 0;
+  const VIS5 = 5;
+  const render = () => {
+    if (!DES()) {
+      const cards = $$('.cd', mob), w = cards[0] ? cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(mob).columnGap || 0) : 1;
+      const k = Math.round(mob.scrollLeft / w);
+      cnt.textContent = (k + 1) + ' — ' + cards.length;
+      prev.disabled = k <= 0; next.disabled = mob.scrollLeft + mob.clientWidth >= mob.scrollWidth - 4;
+      return;
+    }
+    if (fs.classList.contains('is-five')) {
+      const max = Math.max(0, fiveCards.length - VIS5), step = fiveCards[1].offsetLeft - fiveCards[0].offsetLeft;
+      j = Math.min(Math.max(j, 0), max);
+      five.style.transform = `translateX(${-j * step}px)`;
+      cnt.textContent = (j + 1) + ' — ' + fiveCards.length;
+      prev.disabled = j === 0; next.disabled = j === max;
+    } else {
+      track.style.transform = `translateX(${-i * 100}%)`;
+      cnt.textContent = (i + 1) + ' — ' + slides.length;
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+      slides.forEach((s, n) => s.setAttribute('aria-hidden', n !== i));
+    }
+  };
+  const go = (d) => {
+    if (!DES()) { const c = $('.cd', mob); const w = c.getBoundingClientRect().width + parseFloat(getComputedStyle(mob).columnGap || 0); mob.scrollBy({ left: d * w, behavior: 'smooth' }); return; }
+    if (fs.classList.contains('is-five')) j += d; else i = Math.min(Math.max(i + d, 0), slides.length - 1);
+    render();
+  };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  mob.addEventListener('scroll', () => requestAnimationFrame(render), { passive: true });
+  // клик по заголовку — переключение: лента из 4 карточек ⇄ версия с пятью карточками
+  $('.fs__h1').addEventListener('click', () => { fs.classList.toggle('is-five'); render(); });
+  addEventListener('resize', render);
+  // свайп на тачпаде / пальцем по ленте на десктопе
+  let sx = null;
+  $$('.fs__view, .fs__five').forEach(v => {
+    v.addEventListener('pointerdown', e => { sx = e.clientX; });
+    v.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) go(e.clientX < sx ? 1 : -1); sx = null; });
+  });
+  // по высоте: блок карточек целиком в первом экране
+  const fit = () => {
+    if (!DES()) { fs.style.setProperty('--k', 1); return; }
+    fs.style.setProperty('--k', 1);
+    const box = fs.classList.contains('is-five') ? $('.fs__five') : $('.fs__view');
+    const R = box.getBoundingClientRect(), top = R.top + scrollY, h = Math.max(...$$('.cd, .cw, .cf', box).map(c => c.getBoundingClientRect().bottom)) - R.top;
+    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - 24 - top;
+    const k = Math.max(.55, Math.min(1, (free - (h - img)) / img));
+    fs.style.setProperty('--k', k.toFixed(3));
+    render();
+  };
+  addEventListener('resize', fit); addEventListener('load', fit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  $('.fs__h1').addEventListener('click', fit);
+  render();
+
+  /* ---------- шторки меню ---------- */
+  const navBtns = $$('.rh__nav [data-drawer]'), drawers = $$('.rd');
+  let openId = null, tm;
+  const setDrawer = (id) => {
+    openId = id;
+    drawers.forEach(d => d.classList.toggle('is-open', d.dataset.id === id));
+    navBtns.forEach(b => b.classList.toggle('is-open', b.dataset.drawer === id));
+    document.body.classList.toggle('is-drawer', !!id);
+  };
+  navBtns.forEach(b => {
+    b.addEventListener('click', () => setDrawer(openId === b.dataset.drawer ? null : b.dataset.drawer));
+    b.addEventListener('mouseenter', () => { clearTimeout(tm); if (openId) setDrawer(b.dataset.drawer); });
+  });
+  $$('.rh__nav button:not([data-drawer])').forEach(b => b.addEventListener('mouseenter', () => { if (openId) setDrawer(null); }));
+  $('.rd-shade').addEventListener('click', () => setDrawer(null));
+  $('.rd-shade').addEventListener('mouseenter', () => { tm = setTimeout(() => setDrawer(null), 250); });
+  drawers.forEach(d => d.addEventListener('mouseenter', () => clearTimeout(tm)));
+
+  /* ---------- бургер ---------- */
+  const lvls = $$('.rb__lvl');
+  const lvl = (id) => lvls.forEach(l => { l.hidden = l.dataset.lvl !== id; });
+  const burger = (on, focus) => {
+    setDrawer(null);
+    document.body.classList.toggle('is-burger', on);
+    if (on) { lvl('main'); if (focus) setTimeout(() => $('.rb__search input').focus(), 300); }
+    window.lenis && (on ? window.lenis.stop() : window.lenis.start());
+  };
+  $('.rh__menu').addEventListener('click', () => burger(true));
+  $('.rh__search').addEventListener('click', () => burger(true, true));
+  $('.rh__close').addEventListener('click', () => burger(false));
+  $('.rb-shade') && $('.rb-shade').addEventListener('click', () => burger(false));
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => lvl(b.dataset.go)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { burger(false); setDrawer(null); } });
+})();
+</script>
 </body>
 </html>
