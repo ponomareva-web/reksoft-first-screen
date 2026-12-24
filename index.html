@@ -1588,7 +1588,7 @@ body.is-burger{overflow:hidden}
     fs.style.setProperty('--k', 1);
     const box = fs.classList.contains('is-five') ? $('.fs__five') : $('.fs__view');
     const R = box.getBoundingClientRect(), top = R.top + scrollY, h = Math.max(...$$('.cd, .cw, .cf', box).map(c => c.getBoundingClientRect().bottom)) - R.top;
-    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - topGap() - top;
+    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - topGap() * 0.75 - top;
     const k = Math.max(.55, Math.min(1, (free - (h - img)) / img));
     fs.style.setProperty('--k', k.toFixed(3));
     render();
