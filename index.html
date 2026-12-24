@@ -271,6 +271,8 @@ body.is-burger{overflow:hidden}
 .fs .chip{max-width:100%;white-space:normal}
 .fs__task span{overflow-wrap:anywhere}
 .fs .cd__t,.fs .cw__q,.fs .cf__t,.rd__it,.fs__h1,.fs__lead{overflow-wrap:anywhere}
+/* крупные заголовки в узких карточках: длинное слово переносится по слогам, а не рвётся */
+.fs .cw__q,.fs .cf__t{overflow-wrap:break-word;padding-right:.2rem;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:13 6 5}
 </style>
 </head>
 <body>
@@ -1625,8 +1627,8 @@ body.is-burger{overflow:hidden}
   const RULES = [
     ['.fs__h1', 'Заголовок', 2], ['.fs__lead', 'Подзаголовок', 2], ['.fs__task span', 'Бизнес-задача', 4],
     ['.cd__t', 'Заголовок карточки', 4], ['.cd__date', 'Дата', 1], ['.cd .chip', 'Плашка', 1],
-    ['.cw__q', 'Цитата', 4], ['.cw__who', 'Автор', 1], ['.cw__date', 'Дата', 1], ['.cw .chip', 'Плашка', 1],
-    ['.cf__t', 'Заголовок исследования', 4], ['.cf__btn', 'Кнопка', 1], ['.cf__date', 'Дата', 1], ['.cf .chip', 'Плашка', 1],
+    ['.cw__q', 'Цитата', 7], ['.cw__who', 'Автор', 1], ['.cw__date', 'Дата', 1], ['.cw .chip', 'Плашка', 1],
+    ['.cf__t', 'Заголовок исследования', 7], ['.cf__btn', 'Кнопка', 1], ['.cf__date', 'Дата', 1], ['.cf .chip', 'Плашка', 1],
     ['.rd__it', 'Новость в шторке', 4],
   ];
   const SHORT = /(^|[\s«(\u00a0])([а-яёa-z]{1,2}|[А-ЯЁA-Z]|для|без|при|над|под|про|что|как|или|все|это) (?=\S)/g;
