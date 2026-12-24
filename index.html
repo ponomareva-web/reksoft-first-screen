@@ -220,7 +220,7 @@ body.is-burger{overflow:hidden}
   .rb__btns a{flex:none;height:4.8rem}
 }
 /* ≥1601: сайт считает 1rem от 1920 — масштабируем новые блоки, чтобы сетка шла на всю ширину */
-@media (min-width:1601px){.rh,.fs,.rd,.rb{zoom:1.33333}.rh,.fs,.rd{--side:4.5715rem}:root{--container-gap:6.0954rem}}
+@media (min-width:1601px){.rh,.fs,.rd,.rb{zoom:1.33333}.rh,.fs,.rd{--side:6.8572rem}:root{--container-gap:9.1429rem}}
 
 /* на низких экранах картинки ленты ужимаются по высоте, чтобы карточки помещались в экран */
 .fs{--k:1}
@@ -284,6 +284,7 @@ body.is-burger{overflow:hidden}
   .fs__tasks{--cw:calc((100cqw - 2 * var(--side) - 2.4rem) / 4);left:calc(var(--side) + 2 * (var(--cw) + .8rem));margin-left:0}
   .fs__task{width:calc((var(--cw) + .8rem) / 2)}
 }
+@media (min-width:991px){.fs__task span{width:auto;padding-right:.9rem}}
 </style>
 </head>
 <body>
@@ -1585,7 +1586,7 @@ body.is-burger{overflow:hidden}
     fs.style.setProperty('--k', 1);
     const box = fs.classList.contains('is-five') ? $('.fs__five') : $('.fs__view');
     const R = box.getBoundingClientRect(), top = R.top + scrollY, h = Math.max(...$$('.cd, .cw, .cf', box).map(c => c.getBoundingClientRect().bottom)) - R.top;
-    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - 24 - top;
+    const img = $('.cd__img', box).getBoundingClientRect().height, free = innerHeight - Math.max(8, document.querySelector('.rh__box').getBoundingClientRect().top) - top;
     const k = Math.max(.55, Math.min(1, (free - (h - img)) / img));
     fs.style.setProperty('--k', k.toFixed(3));
     render();
