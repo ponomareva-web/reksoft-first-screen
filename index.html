@@ -1612,5 +1612,165 @@ body.is-burger{overflow:hidden}
   addEventListener('keydown', e => { if (e.key === 'Escape') { burger(false); setDrawer(null); } });
 })();
 </script>
+<script>/* Редактор текстов первого экрана. Включается адресом ...?edit (или Shift+E на странице с ?edit). */
+(() => {
+  const KEY = 'rk-fs-texts-v1';
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // что редактируем и сколько строк допустимо
+  const RULES = [
+    ['.fs__h1', 'Заголовок', 2], ['.fs__lead', 'Подзаголовок', 2], ['.fs__task span', 'Бизнес-задача', 4],
+    ['.cd__t', 'Заголовок карточки', 4], ['.cd__date', 'Дата', 1], ['.cd .chip', 'Плашка', 1],
+    ['.cw__q', 'Цитата', 5], ['.cw__who', 'Автор', 1], ['.cw__date', 'Дата', 1], ['.cw .chip', 'Плашка', 1],
+    ['.cf__t', 'Заголовок исследования', 5], ['.cf__btn', 'Кнопка', 1], ['.cf__date', 'Дата', 1], ['.cf .chip', 'Плашка', 1],
+    ['.rd__it', 'Новость в шторке', 4],
+  ];
+  const SHORT = /(^|[\s«(\u00a0])([а-яёa-z]{1,2}|[А-ЯЁA-Z]|для|без|при|над|под|про|что|как|или|все|это|—) (?=\S)/g;
+  const typo = t => { for (let k = 0; k < 3; k++) t = t.replace(SHORT, '$1$2\u00a0'); return t.replace(/ —/g, '\u00a0—'); };
+  const norm = t => t.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // одинаковые тексты (карточка повторяется в разных наборах) правятся вместе
+  const items = [];
+  RULES.forEach(([sel, label, max]) => $$(sel).forEach(el => {
+    if (el.closest('.rk-ed')) return;
+    const orig = norm(el.innerText);
+    items.push({ el, label, max, key: sel + '|' + orig, orig, html: el.innerHTML });
+  }));
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+  let data = load();
+  const setText = (it, txt) => {
+    if (txt === null) { it.el.innerHTML = it.html; return; }
+    it.el.textContent = typo(txt);
+  };
+  const refit = () => dispatchEvent(new Event('resize'));
+  const applyAll = () => { items.forEach(it => setText(it, it.key in data ? data[it.key] : null)); refit(); };
+  if (Object.keys(data).length) applyAll();
+
+  const on = /[?&]edit\b/.test(location.search);
+  if (!on) return;
+
+  /* ---------- интерфейс ---------- */
+  const css = document.createElement('style');
+  css.textContent = `
+  .rk-ed{position:fixed;z-index:5000;left:16px;bottom:16px;width:300px;background:#111;color:#fff;font:13px/1.35 Stapel,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .rk-ed *{box-sizing:border-box}
+  .rk-ed__h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#cf0522;cursor:pointer;user-select:none}
+  .rk-ed__b{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .rk-ed.is-min .rk-ed__b{display:none}
+  .rk-ed label{display:flex;gap:8px;align-items:center;cursor:pointer}
+  .rk-ed button{font:inherit;color:#fff;background:#2a2a2a;border:0;padding:8px 10px;cursor:pointer;text-align:left}
+  .rk-ed button:hover{background:#3a3a3a}
+  .rk-ed__row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .rk-ed__st{color:#aaa;font-size:12px}
+  .rk-ed__st b{color:#fff;font-weight:400}
+  .rk-ed__bad{color:#ff6b7d!important}
+  .rk-ed small{color:#888}
+  body.rk-edit [data-rk]{outline:1px dashed rgba(207,5,34,.45);outline-offset:3px;cursor:text}
+  body.rk-edit [data-rk]:focus{outline:2px solid #cf0522;background:rgba(207,5,34,.04)}
+  body.rk-edit [data-rk].is-over{outline:2px solid #cf0522;box-shadow:0 0 0 6px rgba(207,5,34,.12)}
+  .rk-badge{position:absolute;z-index:4000;pointer-events:none;background:#111;color:#fff;font:11px/1 Arial,sans-serif;padding:4px 6px;white-space:nowrap}
+  .rk-badge.is-over{background:#cf0522}
+  body:not(.rk-edit) .rk-badge, body.rk-nobadge .rk-badge{display:none}`;
+  document.head.appendChild(css);
+
+  const box = document.createElement('div');
+  box.className = 'rk-ed';
+  box.innerHTML = `<div class="rk-ed__h"><span>Тексты первого экрана</span><span data-min>—</span></div>
+  <div class="rk-ed__b">
+    <label><input type="checkbox" data-edit checked> Редактировать на странице</label>
+    <label><input type="checkbox" data-badges checked> Показывать строки и знаки</label>
+    <div class="rk-ed__st" data-stat></div>
+    <div class="rk-ed__row"><button data-long>Длинные заголовки</button><button data-reset>Вернуть исходные</button></div>
+    <div class="rk-ed__row"><button data-export>Скачать тексты</button><button data-import>Загрузить тексты</button></div>
+    <small>Кликните по тексту и печатайте. Правки сохраняются в этом браузере; одинаковые карточки в разных наборах меняются вместе. Висячие предлоги расставляются сами.</small>
+  </div>`;
+  document.body.appendChild(box);
+  const file = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
+  box.appendChild(file);
+
+  const badges = new Map();
+  items.forEach((it, n) => {
+    it.el.dataset.rk = n;
+    const b = document.createElement('span'); b.className = 'rk-badge'; document.body.appendChild(b); badges.set(it, b);
+    if (it.el.closest('a')) it.el.addEventListener('click', e => { if (document.body.classList.contains('rk-edit')) e.preventDefault(); });
+    it.el.addEventListener('input', () => {
+      const txt = norm(it.el.innerText);
+      data[it.key] = txt; save(data);
+      items.forEach(o => { if (o !== it && o.key === it.key) setText(o, txt); });
+      refit(); measure();
+    });
+    it.el.addEventListener('blur', () => { if (it.key in data) { setText(it, data[it.key]); measure(); } });
+    it.el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); it.el.blur(); } });
+    it.el.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s+/g, ' ')); });
+  });
+
+  const lines = el => {
+    const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+    const r = document.createRange(); r.selectNodeContents(el);
+    const rects = [...r.getClientRects()].filter(x => x.width > 1);
+    const tops = new Set(rects.map(x => Math.round(x.top / 4)));
+    const h = el.getBoundingClientRect().height / (el.getBoundingClientRect().height / (el.offsetHeight || 1) || 1) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    return Math.max(tops.size, Math.round(h / lh)) || 0;
+  };
+  let raf;
+  const measure = () => cancelAnimationFrame(raf) || (raf = requestAnimationFrame(() => {
+    let over = 0, shown = 0;
+    items.forEach(it => {
+      const b = badges.get(it), r = it.el.getBoundingClientRect(), vis = r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight && !it.el.closest('[aria-hidden="true"]');
+      const n = vis ? lines(it.el) : 0, chars = norm(it.el.innerText).length, bad = n > it.max;
+      it.el.classList.toggle('is-over', vis && bad);
+      b.style.display = vis ? '' : 'none';
+      if (!vis) return;
+      shown++; if (bad) over++;
+      b.classList.toggle('is-over', bad);
+      b.textContent = `${n} стр${bad ? ' · макс ' + it.max : ''} · ${chars} зн`;
+      b.style.left = (r.right + scrollX - b.offsetWidth) + 'px';
+      b.style.top = (r.top + scrollY - 20) + 'px';
+    });
+    $('[data-stat]').innerHTML = over ? `<span class="rk-ed__bad">Не помещаются: ${over}</span> из ${shown} видимых текстов` : `Все ${shown} видимых текстов в пределах`;
+  }));
+  const $ = s => box.querySelector(s);
+
+  const setEdit = v => {
+    document.body.classList.toggle('rk-edit', v);
+    items.forEach(it => { if (v) it.el.setAttribute('contenteditable', 'plaintext-only'); else it.el.removeAttribute('contenteditable'); it.el.spellcheck = false; });
+    measure();
+  };
+  $('[data-edit]').addEventListener('change', e => setEdit(e.target.checked));
+  $('[data-badges]').addEventListener('change', e => document.body.classList.toggle('rk-nobadge', !e.target.checked));
+  $('.rk-ed__h').addEventListener('click', () => box.classList.toggle('is-min'));
+  $('[data-reset]').addEventListener('click', () => { if (!confirmReset()) return; data = {}; save(data); applyAll(); measure(); });
+  const confirmReset = () => true;
+  const LONG = {
+    '.cd__t': 'Рексофт и крупнейший российский ритейлер завершили масштабный проект по внедрению платформы прогнозной аналитики спроса на базе искусственного интеллекта',
+    '.cw__q': '«Наша главная задача — оставаться в целях и сохранять фокус на результате, не теряя из виду ни людей, ни цифры, ни долгосрочную стратегию»',
+    '.cf__t': 'Обзор B2B ИТ-рынка России: ключевые тренды, крупнейшие игроки и прогноз развития до 2030 года',
+    '.rd__it': 'Рексофт и «Ведомости» представляют совместный проект «Главные действующие лица российского рынка искусственного интеллекта» — интервью и аналитика',
+  };
+  $('[data-long]').addEventListener('click', () => {
+    items.forEach(it => { const sel = it.key.split('|')[0]; if (LONG[sel]) data[it.key] = LONG[sel]; });
+    save(data); applyAll(); measure();
+  });
+  $('[data-export]').addEventListener('click', () => {
+    const out = {}; items.forEach(it => { const sel = it.key.split('|')[0]; out[it.key] = { блок: it.label, было: it.orig, стало: it.key in data ? data[it.key] : it.orig, макс_строк: it.max, селектор: sel }; });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' })), download: 'reksoft-first-screen-texts.json' });
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('[data-import]').addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const f = file.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      Object.entries(j).forEach(([k, v]) => { const t = typeof v === 'string' ? v : v && v['стало']; if (typeof t === 'string') data[k] = t; });
+      save(data); applyAll(); measure();
+    } catch (e) { $('[data-stat]').innerHTML = '<span class="rk-ed__bad">Не удалось прочитать файл</span>'; }
+    file.value = '';
+  });
+  ['scroll', 'resize'].forEach(ev => addEventListener(ev, measure, { passive: true }));
+  document.addEventListener('click', () => setTimeout(measure, 900));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
+  setEdit(true);
+})();
+</script>
 </body>
 </html>
