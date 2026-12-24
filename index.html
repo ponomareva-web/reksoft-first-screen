@@ -1729,19 +1729,22 @@ body.is-burger{overflow:hidden}
       const fsEl = document.querySelector('.fs');
       const txt = norm(it.el.innerText);
       const copies = items.filter(o => o !== it && o.key === it.key);
-      copies.forEach(o => setText(o, txt));
       // проверяем и эту карточку, и её копии в ленте из пяти (там карточки уже)
-      let bad = lines(it.el) > it.max;
-      const fiveCopies = copies.filter(o => o.el.closest('.fs__five'));
-      if (!bad && fiveCopies.length && !fsEl.classList.contains('is-five')) {
-        fsEl.classList.add('is-five'); bad = fiveCopies.some(o => lines(o.el) > o.max); fsEl.classList.remove('is-five');
-      } else if (!bad) bad = copies.some(o => o.el.offsetHeight && lines(o.el) > o.max);
+      // предел задаёт карточка, которую редактируют; копии в другой ленте (из пяти — там уже) подрезаются многоточием
+      const bad = lines(it.el) > it.max;
       if (bad && snap) {          // упёрлись в предел — откатываем последний ввод
         it.el.innerHTML = snap.h; setCaret(it.el, snap.c);
-        const back = norm(it.el.innerText); copies.forEach(o => setText(o, back));
         flash(it); return;
       }
       data[it.key] = txt; save(data);
+      copies.forEach(o => setText(o, txt));
+      const other = copies.filter(o => !!o.el.closest('.fs__five') !== !!it.el.closest('.fs__five'));
+      if (other.length) {
+        const on = fsEl.classList.contains('is-five'), want = !!other[0].el.closest('.fs__five');
+        fsEl.classList.toggle('is-five', want);
+        other.forEach(o => { let w = txt.split(' '); while (w.length > 1 && lines(o.el) > o.max) { w.pop(); setText(o, w.join(' ').replace(/[,;:—–-]$/, '') + '…'); } });
+        fsEl.classList.toggle('is-five', on);
+      }
       refit(); measure();
     });
     it.el.addEventListener('blur', () => { if (it.key in data) { fitText(it, data[it.key]); measure(); } });
