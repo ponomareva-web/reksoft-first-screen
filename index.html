@@ -1627,13 +1627,15 @@ body.is-burger{overflow:hidden}
   const RULES = [
     ['.fs__h1', 'Заголовок', 2], ['.fs__lead', 'Подзаголовок', 2], ['.fs__task span', 'Бизнес-задача', 4],
     ['.cd__t', 'Заголовок карточки', 4], ['.cd__date', 'Дата', 1], ['.cd .chip', 'Плашка', 1],
-    ['.cw__q', 'Цитата', 7], ['.cw__who', 'Автор', 1], ['.cw__date', 'Дата', 1], ['.cw .chip', 'Плашка', 1],
-    ['.cf__t', 'Заголовок исследования', 7], ['.cf__btn', 'Кнопка', 1], ['.cf__date', 'Дата', 1], ['.cf .chip', 'Плашка', 1],
+    ['.cw__q', 'Цитата', 6], ['.cw__who', 'Автор', 1], ['.cw__date', 'Дата', 1], ['.cw .chip', 'Плашка', 1],
+    ['.cf__t', 'Заголовок исследования', 6], ['.cf__btn', 'Кнопка', 1], ['.cf__date', 'Дата', 1], ['.cf .chip', 'Плашка', 1],
     ['.rd__it', 'Новость в шторке', 4],
   ];
   const SHORT = /(^|[\s«(\u00a0])([а-яёa-z]{1,2}|[А-ЯЁA-Z]|для|без|при|над|под|про|что|как|или|все|это) (?=\S)/g;
   const typo = t => { for (let k = 0; k < 3; k++) t = t.replace(SHORT, '$1$2\u00a0'); return t.replace(/ —/g, '\u00a0—'); };
-  const norm = t => t.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm1 = t => t.replace(/\u00a0/g, ' ').replace(/[^\S\n]+/g, ' ').trim();
+  const norm = t => t.replace(/\r/g, '').split('\n').map(norm1).filter((l, k, a) => l || (k > 0 && k < a.length - 1)).join('\n').replace(/\n{2,}/g, '\n');
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   // одинаковые тексты (карточка повторяется в разных наборах) правятся вместе
   const items = [];
@@ -1655,11 +1657,11 @@ body.is-burger{overflow:hidden}
   let data = load();
   const setText = (it, txt) => {
     if (txt === null) { it.el.innerHTML = it.html; return; }
-    it.el.textContent = typo(txt);
+    it.el.textContent = norm(txt).split('\n').map(typo).join('\n');
   };
   const refit = () => dispatchEvent(new Event('resize'));
   const caret = el => { const sel = getSelection(); if (!sel.rangeCount) return el.textContent.length; const r = sel.getRangeAt(0).cloneRange(); r.selectNodeContents(el); r.setEnd(sel.getRangeAt(0).endContainer, sel.getRangeAt(0).endOffset); return r.toString().length; };
-  const setCaret = (el, n) => { const tn = el.firstChild; if (!tn) return; const r = document.createRange(); r.setStart(tn, Math.min(n, tn.length)); r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  const setCaret = (el, n) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let tn, last = null; while ((tn = w.nextNode())) { last = tn; if (n <= tn.length) break; n -= tn.length; } const r = document.createRange(); if (tn) r.setStart(tn, n); else if (last) r.setStart(last, last.length); else r.setStart(el, el.childNodes.length); r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
   const flash = it => { it.el.classList.remove('is-limit'); void it.el.offsetWidth; it.el.classList.add('is-limit'); };
   // текст подгоняется под предел строк: лишние слова отрезаются
   const fitText = (it, txt) => {
@@ -1689,6 +1691,7 @@ body.is-burger{overflow:hidden}
   .rk-ed button::after{content:attr(data-tip);position:absolute;right:54px;white-space:nowrap;background:#111;color:#fff;font:12px/1 Arial,sans-serif;padding:6px 8px;opacity:0;pointer-events:none;transition:opacity .2s}
   .rk-ed button{position:relative}
   .rk-ed button:hover::after{opacity:1}
+  [data-rk]{white-space:pre-line}
   body.rk-edit [data-rk]{outline:1px dashed rgba(207,5,34,.45);outline-offset:3px;cursor:text}
   body.rk-edit [data-rk]:focus{outline:2px solid #cf0522;background:rgba(207,5,34,.04)}
   @keyframes rkLim{0%,100%{box-shadow:0 0 0 0 rgba(207,5,34,0)}30%{box-shadow:0 0 0 6px rgba(207,5,34,.35)}}
@@ -1709,8 +1712,7 @@ body.is-burger{overflow:hidden}
     const b = document.createElement('span'); b.className = 'rk-badge'; document.body.appendChild(b); badges.set(it, b);
     if (it.el.closest('a')) it.el.addEventListener('click', e => { if (document.body.classList.contains('rk-edit')) e.preventDefault(); });
     let snap = null;
-    it.el.addEventListener('focus', () => { if (it.el.querySelector('br')) { it.el.textContent = typo(norm(it.el.innerText)); } });
-    it.el.addEventListener('beforeinput', () => { snap = { t: it.el.textContent, c: caret(it.el) }; });
+    it.el.addEventListener('beforeinput', () => { snap = { h: it.el.innerHTML, c: caret(it.el) }; });
     it.el.addEventListener('input', () => {
       const fsEl = document.querySelector('.fs');
       const txt = norm(it.el.innerText);
@@ -1723,15 +1725,15 @@ body.is-burger{overflow:hidden}
         fsEl.classList.add('is-five'); bad = fiveCopies.some(o => lines(o.el) > o.max); fsEl.classList.remove('is-five');
       } else if (!bad) bad = copies.some(o => o.el.offsetHeight && lines(o.el) > o.max);
       if (bad && snap) {          // упёрлись в предел — откатываем последний ввод
-        it.el.textContent = snap.t; setCaret(it.el, snap.c);
-        const back = norm(snap.t); copies.forEach(o => setText(o, back));
+        it.el.innerHTML = snap.h; setCaret(it.el, snap.c);
+        const back = norm(it.el.innerText); copies.forEach(o => setText(o, back));
         flash(it); return;
       }
       data[it.key] = txt; save(data);
       refit(); measure();
     });
     it.el.addEventListener('blur', () => { if (it.key in data) { fitText(it, data[it.key]); measure(); } });
-    it.el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); it.el.blur(); } });
+    it.el.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (it.max > 1 && !e.ctrlKey && !e.metaKey) document.execCommand('insertLineBreak'); else it.el.blur(); });
     it.el.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s+/g, ' ')); });
   });
 
