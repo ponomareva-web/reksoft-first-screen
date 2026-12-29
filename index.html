@@ -848,7 +848,7 @@ body.is-burger{overflow:hidden}
 </div>
 </div>
 <main class="main">
-<section class="fs"><div class="fs__top"><h1 class="fs__h1" title="Клик — версия с пятью карточками">Неотех для перехода<br/>к AI-native организации</h1><p class="fs__lead">Помогаем переосмыслить бизнес для результативных трансформаций.<br/>Работаем на стыке управленческой, технологической и отраслевой экспертизы</p><div class="fs__tasks"><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<section class="fs"><div class="fs__top"><h1 class="fs__h1" title="Клик — версия с пятью карточками">Неотех для перехода<br/>к AI-native организации</h1><p class="fs__lead">Помогаем переосмыслить бизнес для результативных трансформаций.<br/>Работаем на стыке управленческой, технологической<br/>и отраслевой экспертизы</p><div class="fs__tasks"><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <path d="M16.4502 2H7.4502C5.2402 2 3.4502 3.79 3.4502 6V13.25C3.4502 13.8 3.9002 14.25 4.4502 14.25H19.4502C20.0002 14.25 20.4502 13.8 20.4502 13.25V6C20.4502 3.79 18.6602 2 16.4502 2ZM7.4502 12.75H6.4502C6.0402 12.75 5.7002 12.41 5.7002 12C5.7002 11.59 6.0402 11.25 6.4502 11.25H7.4502C7.8602 11.25 8.2002 11.59 8.2002 12C8.2002 12.41 7.8602 12.75 7.4502 12.75ZM7.4502 10.25H6.4502C6.0402 10.25 5.7002 9.91 5.7002 9.5C5.7002 9.09 6.0402 8.75 6.4502 8.75H7.4502C7.8602 8.75 8.2002 9.09 8.2002 9.5C8.2002 9.91 7.8602 10.25 7.4502 10.25ZM7.4502 7.75H6.4502C6.0402 7.75 5.7002 7.41 5.7002 7C5.7002 6.59 6.0402 6.25 6.4502 6.25H7.4502C7.8602 6.25 8.2002 6.59 8.2002 7C8.2002 7.41 7.8602 7.75 7.4502 7.75Z" fill="black"></path>
 <path d="M3.4502 16.75V18C3.4502 20.21 5.2402 22 7.4502 22H16.4502C18.6602 22 20.4502 20.21 20.4502 18V16.75C20.4502 16.2 20.0002 15.75 19.4502 15.75H4.4502C3.9002 15.75 3.4502 16.2 3.4502 16.75ZM17.1602 19.46C16.9702 19.64 16.7102 19.75 16.4502 19.75C16.1902 19.75 15.9302 19.64 15.7402 19.46C15.5602 19.27 15.4502 19.01 15.4502 18.75C15.4502 18.49 15.5602 18.23 15.7402 18.04C16.1102 17.67 16.7802 17.67 17.1602 18.04C17.3402 18.23 17.4502 18.49 17.4502 18.75C17.4502 19.01 17.3402 19.27 17.1602 19.46Z" fill="black"></path>
 </svg><span>Внедрение ИИ в процессы компании</span></a><a class="fs__task"><svg aria-hidden="true" class="ic" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
@@ -1644,7 +1644,7 @@ body.is-burger{overflow:hidden}
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // что редактируем и сколько строк допустимо
   const RULES = [
-    ['.fs__h1', 'Заголовок', 2], ['.fs__lead', 'Подзаголовок', 2], ['.fs__task span', 'Бизнес-задача', 4],
+    ['.fs__h1', 'Заголовок', 2], ['.fs__lead', 'Подзаголовок', 3], ['.fs__task span', 'Бизнес-задача', 4],
     ['.cd__t', 'Заголовок карточки', 4], ['.cd__date', 'Дата', 1], ['.cd .chip', 'Плашка', 1],
     ['.cw__q', 'Цитата', 6], ['.cw__who', 'Автор', 1], ['.cw__date', 'Дата', 1], ['.cw .chip', 'Плашка', 1],
     ['.cf__t', 'Заголовок исследования', 6], ['.cf__btn', 'Кнопка', 1], ['.cf__date', 'Дата', 1], ['.cf .chip', 'Плашка', 1],
@@ -1661,7 +1661,7 @@ body.is-burger{overflow:hidden}
   RULES.forEach(([sel, label, max]) => $$(sel).forEach(el => {
     if (el.closest('.rk-ed')) return;
     const orig = norm(el.innerText);
-    items.push({ el, label, get max() { if (sel === '.fs__h1' && innerWidth <= 640) return 4; if (sel === '.fs__lead' && innerWidth <= 990) return 3; if (sel === '.cd__t' && el.closest('.fs__five, .fs__m')) return 5; return max; }, key: sel + '|' + orig, orig, html: el.innerHTML });
+    items.push({ el, label, get max() { if (sel === '.fs__h1' && innerWidth <= 640) return 4; if (sel === '.cd__t' && el.closest('.fs__five, .fs__m')) return 5; return max; }, key: sel + '|' + orig, orig, html: el.innerHTML });
   }));
   const lines = el => {
     const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
