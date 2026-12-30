@@ -321,6 +321,12 @@ body.is-burger{overflow:hidden}
 }
 /* текст при наведении не краснеет нигде — только чёрный (правка клиента) */
 .rh__nav button:hover,.rh__nav button.is-open,.fs__task:hover,.rd__lnk:hover,.rd__lnk.is-red,.rd__item:hover .rd__it,.rb__big:hover,.rb__sm:hover{color:#000}
+/* ховер в меню — 80% чёрного; теги — мягко гасим текст */
+.rh__nav button,.rd__lnk,.rd__it,.rb__big,.rb__sm{transition:color .2s}
+.rh__nav button:hover,.rd__lnk:hover,.rd__item:hover .rd__it,.rb__big:hover,.rb__sm:hover{color:rgba(0,0,0,.8)}
+.rh__nav button.is-open{color:#000}
+.fs .chip{cursor:pointer;transition:color .2s}
+.fs .chip:hover{color:rgba(255,255,255,.75)}
 </style>
 </head>
 <body>
