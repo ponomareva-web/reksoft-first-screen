@@ -327,6 +327,24 @@ body.is-burger{overflow:hidden}
 .rh__nav button.is-open{color:#000}
 .fs .chip{cursor:pointer;transition:color .2s}
 .fs .chip:hover{color:rgba(255,255,255,.75)}
+/* бизнес-задачи: по ховеру краснеет только иконка, текст чёрный */
+.fs__task .ic path{transition:fill .2s}
+.fs__task:hover{color:#000}
+.fs__task:hover .ic path[fill="black"]{fill:#cf0522}
+/* бургер — как на reksoft.com: текст чёрный, линия темнеет, стрелка в красном круге */
+.rb__big{transition:border-color .2s}
+.rb__big:hover{color:#000;border-bottom-color:#000}
+.rb__big .ic path{transition:fill .2s}
+.rb__big:hover .ic path:first-child{fill:#cf0522}
+.rb__big:hover .ic path:nth-child(2){fill:#fff}
+/* стрелки ленты: по ховеру круг красный */
+.fs__arrows .ic path{transition:fill .2s}
+.fs__arrows button:not(:disabled):hover .ic path[fill="black"]{fill:#cf0522}
+/* широкая карточка с портретом: фото тоже плавно увеличивается по ховеру */
+.fs .cw__ph{overflow:hidden}
+.fs .cw__ph img{transition:transform .6s ease}
+.fs .cw:hover .cw__ph img{transform:scale(1.04)}
+.fs .cw__ph img:not(.cover){transform-origin:50% 100%}
 </style>
 </head>
 <body>
