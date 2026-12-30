@@ -316,6 +316,9 @@ body.is-burger{overflow:hidden}
   .fs[data-mv="6"] .fs__hero > .fs__h1--m{line-height:1.1}
   .fs[data-mv="6"] .fs__hero > .fs__h1--m::first-line{font-size:6.4rem;line-height:.95;letter-spacing:-.2rem}
 }
+@media (max-width:640px){
+  body.rk-top:not(.is-burger)[data-mv="3"] .rh,body.rk-top:not(.is-burger)[data-mv="5"] .rh{background:#f3f4f5;transition:background .2s}
+}
 </style>
 </head>
 <body>
@@ -1593,11 +1596,13 @@ body.is-burger{overflow:hidden}
   let mv = 1, mvT;
   try { mv = Math.min(MV, Math.max(1, +sessionStorage.getItem('rk-mv') || 1)); } catch (e) {}
   const setMv = (n, show) => {
-    mv = n; fs.dataset.mv = n;
+    mv = n; fs.dataset.mv = n; document.body.dataset.mv = n;
     try { sessionStorage.setItem('rk-mv', n); } catch (e) {}
     if (show) { mvLabel.textContent = 'Вариант ' + n + ' из ' + MV; mvLabel.classList.add('is-on'); clearTimeout(mvT); mvT = setTimeout(() => mvLabel.classList.remove('is-on'), 1400); }
   };
   setMv(mv, false);
+  const onTop = () => document.body.classList.toggle('rk-top', scrollY < 8);
+  addEventListener('scroll', onTop, { passive: true }); onTop();
   $('.fs__h1--m').addEventListener('click', () => { if (document.body.classList.contains('rk-edit')) return; setMv(mv % MV + 1, true); render(); });
   addEventListener('resize', render);
   // свайп на тачпаде / пальцем по ленте на десктопе
