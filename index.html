@@ -319,6 +319,8 @@ body.is-burger{overflow:hidden}
 @media (max-width:640px){
   body.rk-top:not(.is-burger)[data-mv="3"] .rh,body.rk-top:not(.is-burger)[data-mv="5"] .rh{background:#f3f4f5;transition:background .2s}
 }
+/* текст при наведении не краснеет нигде — только чёрный (правка клиента) */
+.rh__nav button:hover,.rh__nav button.is-open,.fs__task:hover,.rd__lnk:hover,.rd__lnk.is-red,.rd__item:hover .rd__it,.rb__big:hover,.rb__sm:hover{color:#000}
 </style>
 </head>
 <body>
@@ -1632,6 +1634,8 @@ body.is-burger{overflow:hidden}
   const navBtns = $$('.rh__nav [data-drawer]'), drawers = $$('.rd');
   let openId = null, tm;
   const setDrawer = (id) => {
+    // шторка и бургер не открываются одновременно: открыли шторку — бургер закрываем
+    if (id && document.body.classList.contains('is-burger')) { document.body.classList.remove('is-burger'); window.lenis && window.lenis.start(); }
     openId = id;
     drawers.forEach(d => d.classList.toggle('is-open', d.dataset.id === id));
     navBtns.forEach(b => b.classList.toggle('is-open', b.dataset.drawer === id));
